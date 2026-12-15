@@ -22,15 +22,12 @@
   main{display:grid;place-items:center;min-height:100svh;max-width:1200px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
   picture,img{display:block;width:100%;height:auto;border-radius:10px}
   @media (max-width:700px) and (orientation:portrait){
-    html,body{background:#0b1c4d;overflow:hidden}
-    main{display:block;position:relative;padding:0;max-width:none;min-height:0;height:100svh;overflow:hidden}
-    main::before{content:"";position:absolute;inset:-40px;background:url(assets/launch-banner-phone.webp) center/100% 100% no-repeat;filter:blur(18px) brightness(.8)}
-    picture{position:relative;width:100%;height:100svh}
-    img{width:100%;height:100%;object-fit:contain;border-radius:0;
-      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 97%,transparent 100%);
-      -webkit-mask-composite:source-in;
-      mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 97%,transparent 100%);
-      mask-composite:intersect}
+    html,body{background:#061633}
+    main{display:block;padding:0;max-width:none;min-height:0}
+    img{width:100%;height:100svh;object-fit:cover;object-position:center;border-radius:0}
+  }
+  @media (max-width:700px) and (max-aspect-ratio:9/16){
+    img{object-fit:contain}
   }
 </style>
 </head>
@@ -39,7 +36,7 @@
 
 <main>
   <picture>
-    <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/launch-banner-phone.webp" width="1264" height="2732">
+    <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/launch-banner-phone.webp" width="1080" height="1920">
     <img src="assets/launch-banner.webp" width="1521" height="854" fetchpriority="high"
        alt="SPECTS, Sardar Patel Events cum Talent Search. Our official website www.spects.in arrives on 17/12/26, evening. Events, Talent Search, Competitions, Registrations, Updates.">
   </picture>
