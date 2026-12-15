@@ -22,10 +22,15 @@
   main{display:grid;place-items:center;min-height:100svh;max-width:1200px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
   picture,img{display:block;width:100%;height:auto;border-radius:10px}
   @media (max-width:700px) and (orientation:portrait){
-    html,body{background:linear-gradient(180deg,#0a1b45,#0c1e57 50%,#0b1834)}
-    main{display:block;padding:0;max-width:none;min-height:0}
-    picture{width:100%;height:100svh}
-    img{width:100%;height:100%;object-fit:contain;border-radius:0}
+    html,body{background:#0b1c4d;overflow:hidden}
+    main{display:block;position:relative;padding:0;max-width:none;min-height:0;height:100svh;overflow:hidden}
+    main::before{content:"";position:absolute;inset:-40px;background:url(assets/launch-banner-phone.webp) center/100% 100% no-repeat;filter:blur(18px) brightness(.8)}
+    picture{position:relative;width:100%;height:100svh}
+    img{width:100%;height:100%;object-fit:contain;border-radius:0;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 97%,transparent 100%);
+      -webkit-mask-composite:source-in;
+      mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 97%,transparent 100%);
+      mask-composite:intersect}
   }
 </style>
 </head>
