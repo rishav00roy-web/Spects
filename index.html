@@ -16,24 +16,122 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <style>
+  @font-face{font-family:Cinzel;font-weight:800;font-display:swap;src:url(fonts/cinzel-latin-800-normal.woff2) format("woff2")}
+  @font-face{font-family:Mukta;font-weight:600;font-display:swap;src:url(fonts/mukta-latin-600-normal.woff2) format("woff2")}
+  @font-face{font-family:Mukta;font-weight:700;font-display:swap;src:url(fonts/mukta-latin-700-normal.woff2) format("woff2")}
   *{box-sizing:border-box}
-  html,body{margin:0;background:#08122b}
-  main{display:grid;place-items:center;min-height:100svh;max-width:1200px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
-  picture,img{display:block;width:100%;height:auto;border-radius:10px}
+  html,body{margin:0;background:#08122b;color:#fff}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .wide{display:grid;place-items:center;min-height:100svh;max-width:1200px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
+  .wide img{display:block;width:100%;height:auto;border-radius:10px}
+  .phone{display:none}
+
   @media (max-width:700px) and (orientation:portrait){
-    main{padding:0;max-width:none}
-    picture,img{height:100svh;object-fit:contain;border-radius:0}
+    .wide{display:none}
+    .phone{
+      --u:min(1vw,0.48svh);
+      --gold:linear-gradient(180deg,#fff6c9 0%,#ffd451 38%,#e9a514 62%,#fff0a8 100%);
+      position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;
+      min-height:100svh;padding:calc(max(14px,env(safe-area-inset-top)) + 2*var(--u)) 5vw max(14px,env(safe-area-inset-bottom));
+      background:
+        linear-gradient(115deg,transparent 30%,rgba(255,196,64,.10) 42%,transparent 54%),
+        linear-gradient(180deg,#0a1a45 0%,#0c2258 45%,#071434 100%);
+      font-family:Mukta,system-ui,sans-serif;text-align:center;
+    }
+    .gold{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+    .brand{display:flex;align-items:center;gap:3vw;position:relative;z-index:2}
+    .brand img{width:calc(17*var(--u));height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+    .brand b{display:block;font:800 calc(13.5*var(--u))/0.9 Cinzel,serif;letter-spacing:.02em;text-align:left}
+    .brand small{display:block;margin-top:calc(1.4*var(--u));font:600 calc(2.75*var(--u))/1.1 Mukta,sans-serif;letter-spacing:.07em;color:#fff;text-align:left}
+    .rule{width:86%;height:2px;margin:calc(3*var(--u)) 0 0;background:linear-gradient(90deg,transparent,#f3c54c,transparent);position:relative;z-index:2}
+
+    .art{position:relative;width:100%;flex:1 1 auto;min-height:calc(50*var(--u));max-height:calc(80*var(--u));margin-top:calc(1*var(--u))}
+    .art .patel{position:absolute;right:-5vw;top:0;height:100%;width:auto;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%),linear-gradient(0deg,transparent 0,#000 25%);
+      -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 42%),linear-gradient(0deg,transparent 0,#000 25%);mask-composite:intersect}
+    .art .dev{position:absolute;left:-6vw;bottom:-2%;width:68%;height:auto;
+      -webkit-mask-image:radial-gradient(ellipse 62% 60% at 46% 56%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 46% 56%,#000 62%,transparent 100%)}
+
+    .lead{display:flex;align-items:center;gap:3vw;margin-top:calc(1*var(--u));font:600 calc(6.4*var(--u))/1 Mukta,sans-serif;font-style:italic;position:relative;z-index:2}
+    .lead::before,.lead::after{content:"";width:9vw;height:2px;background:#f3c54c}
+    .url{display:flex;align-items:center;gap:3vw;margin-top:calc(3*var(--u));padding:calc(2.2*var(--u)) 5vw;border-radius:999px;
+      background:linear-gradient(180deg,#0b1d4c,#06112e);border:2px solid #f0c048;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 8px 20px rgba(0,0,0,.45);position:relative;z-index:2}
+    .url svg{width:calc(8.5*var(--u));height:auto;flex:none}
+    .url span{font:700 calc(9.4*var(--u))/1 Mukta,sans-serif;font-style:italic;letter-spacing:-.01em;padding-right:.08em}
+
+    .arrives{margin-top:calc(5*var(--u));padding:calc(1*var(--u)) 9vw calc(.6*var(--u));transform:skewX(-8deg);
+      background:linear-gradient(90deg,transparent,#c4161c 14%,#e2232a 50%,#c4161c 86%,transparent);
+      font:700 calc(6.6*var(--u))/1.1 Mukta,sans-serif;font-style:italic;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.4)}
+    .arrives span{display:inline-block;transform:skewX(8deg)}
+    .date{display:flex;align-items:center;gap:3vw;margin-top:calc(2*var(--u))}
+    .date svg{width:calc(13*var(--u));height:auto;flex:none}
+    .date b{font:700 calc(19*var(--u))/0.95 Mukta,sans-serif;font-style:italic;letter-spacing:-.02em;padding-right:.06em;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+    .eve{display:flex;align-items:center;gap:2.5vw;margin-top:calc(2*var(--u));padding:calc(1.2*var(--u)) 7vw;border:2px solid #f0c048;border-radius:10px;transform:skewX(-10deg);background:#06112e}
+    .eve > *{transform:skewX(10deg)}
+    .eve svg{width:calc(7*var(--u));height:auto}
+    .eve span{font:700 calc(6.4*var(--u))/1 Mukta,sans-serif;font-style:italic;color:#fff}
+
+    .swoosh{width:120%;height:calc(6*var(--u));margin-top:calc(3*var(--u));flex:none}
+    .icons{list-style:none;margin:calc(2*var(--u)) 0 0;padding:calc(2*var(--u)) 0 0;width:100%;display:grid;grid-template-columns:repeat(5,1fr)}
+    .icons li{display:flex;flex-direction:column;align-items:center;gap:calc(1.4*var(--u));padding:0 1vw;border-left:1px solid rgba(243,197,76,.45);font:600 calc(2.9*var(--u))/1.1 Mukta,sans-serif;color:#fff}
+    .icons li:first-child{border-left:0}
+    .icons svg{width:calc(7.5*var(--u));height:calc(7.5*var(--u))}
   }
 </style>
 </head>
 <body>
-<main>
-  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">SPECTS official website arrives on 17 December 2026</h1>
+<h1 class="sr">SPECTS official website arrives on 17 December 2026</h1>
+
+<main class="wide">
   <picture>
-    <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/launch-banner-mobile.webp" width="1080" height="1920">
+    <source media="(max-width: 700px) and (orientation: portrait)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
     <img src="assets/launch-banner.webp" width="1521" height="854" fetchpriority="high"
        alt="SPECTS, Sardar Patel Events cum Talent Search. Our official website www.spects.in arrives on 17/12/26, evening. Events, Talent Search, Competitions, Registrations, Updates.">
   </picture>
+</main>
+
+<main class="phone" aria-label="SPECTS website launch">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".45" stop-color="#f7c63c"/><stop offset="1" stop-color="#c98a0c"/></linearGradient></defs>
+  </svg>
+
+  <div class="brand">
+    <img src="assets/spects-crest.webp" width="545" height="518" alt="">
+    <div><b class="gold">SPECTS</b><small>SARDAR PATEL EVENTS CUM TALENT SEARCH</small></div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="art" aria-hidden="true">
+    <img class="patel" src="assets/patel.webp" width="351" height="660" alt="">
+    <img class="dev" src="assets/devices.webp" width="500" height="460" alt="">
+  </div>
+
+  <p class="lead" style="margin-bottom:0">Our Official Website</p>
+  <div class="url">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3.2 4.5 6.5 4.5 10S15 18.8 12 22M12 2C9 5.2 7.5 8.5 7.5 12S9 18.8 12 22M4 6.5h16M4 17.5h16"/></svg>
+    <span class="gold">www.spects.in</span>
+  </div>
+
+  <div class="arrives"><span>Arrives On</span></div>
+  <div class="date">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="17.5" rx="3" fill="url(#g)"/><rect x="2.5" y="4" width="19" height="5" rx="2" fill="#a86f05"/><rect x="6.5" y="1.5" width="2.4" height="5" rx="1.2" fill="#fff3b8"/><rect x="15.1" y="1.5" width="2.4" height="5" rx="1.2" fill="#fff3b8"/><g fill="#0b1d4c"><rect x="5.5" y="11" width="3" height="2.6"/><rect x="10.5" y="11" width="3" height="2.6"/><rect x="15.5" y="11" width="3" height="2.6"/><rect x="5.5" y="15.5" width="3" height="2.6"/><rect x="10.5" y="15.5" width="3" height="2.6"/><rect x="15.5" y="15.5" width="3" height="2.6"/></g></svg>
+    <b class="gold">17/12/26</b>
+  </div>
+  <div class="eve">
+    <svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2" stroke-linecap="round"/></svg>
+    <span>Evening</span>
+  </div>
+
+  <svg class="swoosh" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C120 4 260 2 400 14" fill="none" stroke="url(#g)" stroke-width="2.5"/><path d="M0 23C140 10 280 8 400 20" fill="none" stroke="#f3c54c" stroke-opacity=".45" stroke-width="1.2"/></svg>
+
+  <ul class="icons">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7 13h2M11 13h2M15 13h2M7 16.5h2M11 16.5h2"/></svg>Events</li>
+    <li><svg viewBox="0 0 24 24" fill="url(#g)" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5.5" cy="9" r="2.3"/><circle cx="18.5" cy="9" r="2.3"/><path d="M6 20c0-4 2.7-6.5 6-6.5s6 2.5 6 6.5zM0.5 19c0-3 1.8-5 4.5-5 1 0 1.8.2 2.4.6C6.2 15.9 5.4 17.4 5.2 19zM23.5 19c0-3-1.8-5-4.5-5-1 0-1.8.2-2.4.6 1.2 1.3 2 2.8 2.2 4.4z"/></svg>Talent Search</li>
+    <li><svg viewBox="0 0 24 24" fill="url(#g)" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM5 4H2.5v2.5A3.5 3.5 0 0 0 6 10V8.3A1.8 1.8 0 0 1 4.3 6.5V5.8H5zM19 4h2.5v2.5A3.5 3.5 0 0 1 18 10V8.3a1.8 1.8 0 0 0 1.7-1.8V5.8H19zM10.8 13.8h2.4v3.2h-2.4zM7.5 18h9v3h-9z"/></svg>Competitions</li>
+    <li><svg viewBox="0 0 24 24" fill="url(#g)" aria-hidden="true"><circle cx="12" cy="4.5" r="2.5"/><path d="M8.5 11.5c0-2.2 1.6-3.8 3.5-3.8s3.5 1.6 3.5 3.8zM11.2 12h1.6v3h-1.6zM4 15h16v1.6H4zM3.2 16h1.6v2.5H3.2zM11.2 16h1.6v2.5h-1.6zM19.2 16h1.6v2.5h-1.6z"/><circle cx="4" cy="20.3" r="1.7"/><circle cx="12" cy="20.3" r="1.7"/><circle cx="20" cy="20.3" r="1.7"/></svg>Registrations</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6.5 8h11M6.5 11.5h5M6.5 15h5M14 11.5h3.5v4H14z"/></svg>Updates</li>
+  </ul>
 </main>
 </body>
 </html>
