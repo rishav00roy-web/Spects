@@ -301,7 +301,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.1rem .4rem;border-radius:var(--radius-inner);background:var(--color-border);color:var(--color-text-primary);margin-left:.3rem;vertical-align:1px}
 .tag.is-live{background:var(--color-background-red);color:var(--color-on-dark)}
 .logo{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--color-background-yellow)}
-.logo--txt{display:grid;place-items:center;font:600 .7rem/1 var(--body);color:var(--color-on-accent);letter-spacing:.02em}
+.logo--txt{display:grid;place-items:center;font:600 .75rem/1 var(--body);color:var(--color-on-accent);letter-spacing:.02em}
 
 /* points table */
 .table-wrap{overflow-x:auto;margin:0 calc(-1 * var(--pad));padding:0 var(--pad)}
@@ -490,7 +490,7 @@ html.lenis{scroll-behavior:auto}
 .island{position:fixed;z-index:50;left:0;right:0;margin-inline:auto;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;width:min(calc(100% - 20px),460px);border-radius:var(--radius-page);background:var(--color-background-popover);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border:1px solid var(--color-border-emphasized);box-shadow:var(--shadow-high);transition:transform 300ms var(--ease-drawer)}
 .island.is-away{transform:translateY(calc(100% + 24px))}
 .island__row{display:flex;align-items:center;gap:var(--spacing-1);padding:var(--spacing-2)}
-.island__tab{flex:1;display:grid;justify-items:center;gap:2px;min-height:52px;padding:var(--spacing-2) var(--spacing-1) var(--spacing-1);border:0;border-radius:20px;background:none;color:var(--color-text-secondary);font:600 .72rem/1.1 var(--sans);text-decoration:none;cursor:pointer;transition:transform var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard);-webkit-tap-highlight-color:transparent}
+.island__tab{flex:1;display:grid;justify-items:center;gap:2px;min-height:48px;padding:var(--spacing-1);border:0;border-radius:20px;background:none;color:var(--color-text-secondary);font:600 .75rem/1.1 var(--sans);text-decoration:none;cursor:pointer;transition:transform var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard);-webkit-tap-highlight-color:transparent}
 .island__tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .island__tab .dots{stroke-width:3}
 .island__tab:active{transform:scale(.95)}
@@ -540,3 +540,26 @@ html.lenis{scroll-behavior:auto}
   @starting-style{.island__sheet:not([hidden]){transform:none}}
 }
 @media (prefers-reduced-transparency:reduce){.island{background:var(--color-background-surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Phone sizing: the island grows by the live row, so content clears it; the hero fits a short screen (Android browsers and in-app frames). */
+body:has(#live:not([hidden])){--dock:112px}
+@media (max-width:600px){
+  .hero{gap:var(--spacing-5);padding-top:4.5rem}
+  .hero__crest{width:48px;margin-bottom:var(--spacing-1)}
+  .hero__word{font-size:clamp(2.5rem,13vw,3.75rem)}
+  .hero__name{font-size:.95rem;margin-top:var(--spacing-2)}
+  .pass{padding:var(--spacing-4);border-radius:var(--radius-page)}
+  .pass__crest{width:52px}
+  .pass__title{font-size:1.1rem}
+  .pass__meta{font-size:.9rem}
+  .count{margin:var(--spacing-3) 0;padding-top:var(--spacing-3);padding-right:68px}
+  .count__ball{width:56px;top:var(--spacing-3)}
+  .count__grid b{font-size:2rem}
+  .island__live .live{padding:var(--spacing-2) var(--spacing-3) var(--spacing-1)}
+  .live__item{font-size:.8rem}
+}
+@media (max-width:600px) and (max-height:720px){
+  .hero{min-height:auto;padding-top:4rem}
+  .hero__crest{display:none}
+  .pass__meta{display:none}
+}
