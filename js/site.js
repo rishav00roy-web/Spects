@@ -50,42 +50,24 @@
   const api = (r) => fetch(`/api/public.php?r=${r}`, { headers: { Accept: "application/json" } }).then((x) => (x.ok ? x.json() : Promise.reject(x.status)));
   const site = api("site").catch(() => null);
 
-  // ---- menu and top bar ----
-  const toggle = $(".nav__toggle");
-  const links = $("#nav-links");
-  if (toggle && links) {
-    toggle.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") !== "true";
-      toggle.setAttribute("aria-expanded", open);
-      links.classList.toggle("is-open", open);
-    });
-    links.addEventListener("click", (e) => {
-      if (e.target.closest("a")) { toggle.setAttribute("aria-expanded", "false"); links.classList.remove("is-open"); }
-    });
-  }
-  const nav = $(".nav");
-  const solid = () => nav && nav.classList.toggle("is-solid", scrollY > 80 || !document.body.classList.contains("home"));
-  addEventListener("scroll", solid, { passive: true });
-  solid();
-
-  // Hide the phone dock on the home hero (its own buttons are right there) and while a form
-  // is on screen, so it never covers the send button.
-  const dock = $(".dock");
-  if (dock && "IntersectionObserver" in window) {
-    const seen = new Set();
-    const hero0 = $(".hero");
-    if (hero0) dock.classList.add("is-hidden"); // start hidden on the home hero, no flash
-    const io = new IntersectionObserver((es) => {
-      es.forEach((x) => (x.isIntersecting ? seen.add(x.target) : seen.delete(x.target)));
-      dock.classList.toggle("is-hidden", seen.size > 0 || !!(hero0 && hero0.inView));
-    }, { rootMargin: "-20% 0px -20% 0px" });
-    $$(".register, form[data-form], .done").forEach((f) => io.observe(f));
-    if (hero0) {
-      new IntersectionObserver(([x]) => {
-        hero0.inView = x.isIntersecting;
-        dock.classList.toggle("is-hidden", x.isIntersecting || seen.size > 0);
-      }, { rootMargin: "0px 0px -35% 0px" }).observe(hero0);
-    }
+  // ---- the island: More sheet, and stepping aside for the keyboard ----
+  const island = $("#island");
+  const more = $(".island__more");
+  const sheet = $("#more");
+  if (island && more && sheet) {
+    const setOpen = (open) => {
+      more.setAttribute("aria-expanded", open);
+      sheet.hidden = !open;
+      island.classList.toggle("is-open", open);
+    };
+    more.addEventListener("click", () => setOpen(more.getAttribute("aria-expanded") !== "true"));
+    sheet.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("click", (e) => { if (!island.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { setOpen(false); more.focus(); } });
+    // While someone types in a form on a phone, the on-screen keyboard needs the room.
+    const typing = (e) => e.target.matches && e.target.matches("input, select, textarea");
+    document.addEventListener("focusin", (e) => { if (typing(e)) island.classList.add("is-away"); });
+    document.addEventListener("focusout", (e) => { if (typing(e)) island.classList.remove("is-away"); });
   }
 
   // ---- settings-driven bits: WhatsApp number, social links, sponsors, news ----
@@ -125,7 +107,7 @@
     drawLive(d.live);
   });
 
-  // ---- live score strip on every page ----
+  // ---- live score: shown inside the island on every page ----
   const liveBox = $("#live");
   let livePoll = null;
   function drawLive(list) {

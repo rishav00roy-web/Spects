@@ -9,7 +9,7 @@
     anchors: true, // uses the CSS scroll-padding and scroll-margin, like native jumps
     autoRaf: !gsapOn,
     // Let menus, dialogs and sideways scrollers scroll themselves.
-    prevent: (node) => !!node.closest("dialog, .nav__links, .posters, .potm, .table-wrap, .jump, .live"),
+    prevent: (node) => !!node.closest("dialog, .island, .posters, .potm, .table-wrap, .jump, .live"),
   });
   window.lenis = lenis;
 
@@ -19,8 +19,8 @@
     gsap.ticker.lagSmoothing(0);
   }
 
-  // Freeze the page behind the open phone menu.
-  const toggle = document.querySelector(".nav__toggle");
+  // Freeze the page while the island's More sheet is open.
+  const toggle = document.querySelector(".island__more");
   if (toggle) new MutationObserver(() => {
     toggle.getAttribute("aria-expanded") === "true" ? lenis.stop() : lenis.start();
   }).observe(toggle, { attributes: true, attributeFilter: ["aria-expanded"] });

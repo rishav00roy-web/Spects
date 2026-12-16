@@ -53,24 +53,51 @@ function page_head(string $title, string $desc, string $path, array $opt = []): 
 </head>
 <body class="<?= e($opt['body'] ?? 'sub') ?>">
 <a class="skip" href="#main" data-hi="मुख्य भाग पर जाएँ">Skip to content</a>
-<header class="nav" id="top">
-  <a class="nav__brand" href="/" aria-label="SPECTS home">
+<header class="masthead" id="top">
+  <a class="masthead__brand" href="/" aria-label="SPECTS home">
     <img src="/assets/spects-crest.webp" alt="" width="36" height="34">
     <span>SPECTS</span>
   </a>
-  <nav id="nav-links" class="nav__links" aria-label="Main">
-<?php foreach ([['/upl', 'UPL 2027', 'UPL 2027'], ['/rules', 'Rules', 'नियम'], ['/gallery', 'Gallery', 'गैलरी'], ['/sponsors', 'Sponsors', 'प्रायोजक'], ['/talent', 'Talent Search', 'टैलेंट सर्च']] as [$href, $en, $hi]): ?>
-    <a href="<?= $href ?>" data-hi="<?= $hi ?>"<?= $path === $href ? ' aria-current="page"' : '' ?>><?= $en ?></a>
-<?php endforeach; ?>
-    <a class="nav__call" href="tel:+917488511660" data-hi="कॉल करें: 74885 11660">Call 74885 11660</a>
-  </nav>
-  <div class="nav__right">
-    <button class="nav__lang" type="button" data-lang-toggle lang="hi">हिंदी</button>
-    <a class="btn btn--gold nav__cta" href="/#register" data-hi="पंजीकरण">Register</a>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu" data-hi-aria-label="मेनू"><span></span><span></span></button>
-  </div>
+  <button class="masthead__lang" type="button" data-lang-toggle lang="hi">हिंदी</button>
 </header>
-<div class="live" id="live" hidden aria-live="polite"></div>
+<?php
+// The island: one floating bar for moving around, registering and following a live match.
+// Phones: bottom of the screen, in thumb reach. Computers: top centre.
+$tab = fn(string $href, string $en, string $hi, string $icon, string $cls = '') =>
+    '<a class="island__tab ' . $cls . '" href="' . $href . '"' . ($path === $href ? ' aria-current="page"' : '') . '>'
+    . '<svg aria-hidden="true" viewBox="0 0 24 24">' . $icon . '</svg><span data-hi="' . $hi . '">' . $en . '</span></a>';
+$I = [
+  'home' => '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  'upl' => '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4m8-4h3a3 3 0 0 1-3 4m-4 3v4m-4 4h8m-6-4h4"/>',
+  'rules' => '<path d="M6 3h9l3 3v15H6zm3 6h6m-6 4h6m-6 4h4"/>',
+];
+?>
+<nav class="island" id="island" aria-label="Main">
+  <div class="island__live"><div class="live" id="live" hidden aria-live="polite"></div></div>
+  <div class="island__sheet" id="more" hidden>
+    <a class="island__brand" href="/" data-hi="होम">Home</a>
+    <a class="sheet__m" href="/gallery" data-hi="गैलरी">Gallery</a>
+    <a class="sheet__m" href="/sponsors" data-hi="प्रायोजक">Sponsors</a>
+    <a class="sheet__m" href="/talent" data-hi="टैलेंट सर्च">Talent Search</a>
+    <a href="/volunteer" data-hi="वॉलंटियर बनें">Volunteer</a>
+    <div class="sheet__contact">
+      <a class="btn btn--ghost" href="https://wa.me/917488511660" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" class="fill"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.4 11.4 0 0 1-4.5-4c-.4-.5-1.1-1.6-1.1-3s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg><span>WhatsApp</span></a>
+      <a class="btn btn--ghost" href="tel:+917488511660" data-hi="कॉल करें">Call</a>
+    </div>
+  </div>
+  <div class="island__row">
+    <a class="island__logo" href="/" aria-label="SPECTS home"><img src="/assets/spects-crest.webp" alt="" width="28" height="27"><span>SPECTS</span></a>
+    <?= $tab('/', 'Home', 'होम', $I['home'], 'tab--phone') ?>
+    <?= $tab('/upl', 'UPL', 'UPL', $I['upl']) ?>
+    <?= $tab('/rules', 'Rules', 'नियम', $I['rules']) ?>
+    <a class="island__tab tab--wide" href="/gallery"<?= $path === '/gallery' ? ' aria-current="page"' : '' ?> data-hi="गैलरी">Gallery</a>
+    <a class="island__tab tab--wide" href="/sponsors"<?= $path === '/sponsors' ? ' aria-current="page"' : '' ?> data-hi="प्रायोजक">Sponsors</a>
+    <a class="island__tab tab--wide" href="/talent"<?= $path === '/talent' ? ' aria-current="page"' : '' ?> data-hi="टैलेंट सर्च">Talent Search</a>
+    <button class="island__tab island__more" type="button" aria-expanded="false" aria-controls="more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" class="dots"/></svg><span data-hi="और">More</span></button>
+    <button class="island__lang" type="button" data-lang-toggle lang="hi">हिंदी</button>
+    <a class="btn btn--gold island__cta" href="/#register" data-hi="पंजीकरण">Register</a>
+  </div>
+</nav>
 <?php
 }
 
@@ -128,15 +155,6 @@ function page_foot(array $opt = []): void
     <a class="foot__up" href="#top" data-hi="ऊपर जाएँ">Back to top</a>
   </div>
 </footer>
-<div class="dock" aria-label="Quick actions">
-  <a class="btn btn--gold" href="/#register" data-hi="टीम पंजीकरण">Register team</a>
-  <a class="btn btn--ghost dock__wa" href="https://wa.me/917488511660" target="_blank" rel="noopener" aria-label="WhatsApp SPECTS" data-hi-aria-label="SPECTS को WhatsApp करें">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.4 11.4 0 0 1-4.5-4c-.4-.5-1.1-1.6-1.1-3s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
-  </a>
-  <a class="btn btn--ghost" href="tel:+917488511660" aria-label="Call 74885 11660" data-hi-aria-label="74885 11660 पर कॉल करें">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg>
-  </a>
-</div>
 <script src="/js/site.js?v=2" defer></script>
 <?= $opt['scripts'] ?? '' ?>
 <script src="/js/lenis.min.js" defer></script>
