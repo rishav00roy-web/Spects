@@ -84,7 +84,7 @@
     if (!d) return;
     const s = d.settings;
     const strip = $("#strip");
-    if (strip && s.banner_text) { strip.textContent = s.banner_text; strip.hidden = false; }
+    if (strip && s.banner_text) { strip.textContent = s.banner_text; strip.hidden = false; document.body.classList.add("has-strip"); }
     if (s.whatsapp) $$('a[href^="https://wa.me/"]').forEach((a) => { a.href = a.href.replace(/wa\.me\/\d+/, `wa.me/${s.whatsapp}`); });
     let anySocial = false;
     $$("[data-social]").forEach((a) => {
