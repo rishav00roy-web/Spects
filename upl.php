@@ -1,14 +1,14 @@
 <?php
 require_once __DIR__ . '/inc/layout.php';
 page_head('UPL Season 01 · Teams, fixtures, scores and points table · SPECTS',
-    'University Premier League Season 01, Patna, 7 to 17 March 2027: the 16 university teams, match schedule, live scores, points table, player of the match and venue.',
+    'All India University Premier League Season 01, Patna, 7 to 17 March 2027: university teams from across India, match schedule, live scores, points table, player of the match and venue.',
     '/upl', ['og_title' => 'UPL Season 01 · Teams, fixtures and live scores']);
 ?>
 <main id="main" class="page">
   <header class="page__head">
     <img src="/assets/upl-crest.webp" alt="" width="96" height="96">
-    <h1 class="h2">University Premier League <span data-hi="सीज़न 01">Season 01</span></h1>
-    <p class="lede" data-hi="7 से 17 मार्च 2027 · पटना, बिहार · 16 विश्वविद्यालय टीमें">7 to 17 March 2027 · Patna, Bihar · 16 university teams</p>
+    <h1 class="h2">All India University Premier League <span data-hi="सीज़न 01">Season 01</span></h1>
+    <p class="lede" data-hi="7 से 17 मार्च 2027, पटना, बिहार में। पूरे भारत के विश्वविद्यालय।">7 to 17 March 2027 in Patna, Bihar, with universities from across India.</p>
     <nav class="jump" aria-label="On this page">
       <a href="#fixtures" data-hi="मैच">Fixtures</a><a href="#points" data-hi="अंक तालिका">Points table</a><a href="#teams" data-hi="टीमें">Teams</a><a href="#awards" data-hi="पुरस्कार">Awards</a><a href="#venue" data-hi="स्थान">Venue</a>
     </nav>
@@ -30,7 +30,7 @@ page_head('UPL Season 01 · Teams, fixtures, scores and points table · SPECTS',
 
   <section id="teams" class="block" aria-labelledby="tm-title">
     <h2 id="tm-title" class="h3" data-hi="टीमें">Teams</h2>
-    <div id="tm-list" class="teams"><p class="empty" data-hi="पुष्टि होते ही 16 टीमें यहाँ दिखेंगी। आपका विश्वविद्यालय अभी तक नहीं जुड़ा?">The 16 teams appear here as they are confirmed. Your university not in yet?</p><p><a class="btn btn--gold" href="/#register" data-hi="टीम का पंजीकरण करें">Register a team</a></p></div>
+    <div id="tm-list" class="teams"><p class="empty" data-hi="पुष्टि होते ही टीमें यहाँ दिखेंगी। आपका विश्वविद्यालय अभी तक नहीं जुड़ा?">Teams appear here as they are confirmed. Your university not in yet?</p><p><a class="btn btn--gold" href="/#register" data-hi="टीम का पंजीकरण करें">Register a team</a></p></div>
   </section>
 
   <section id="awards" class="block" aria-labelledby="aw-title">

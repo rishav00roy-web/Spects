@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/inc/layout.php';
 page_head('SPECTS Talent Search · Apply',
-    'SPECTS looks for young players and performers in Bihar\'s colleges and universities. Apply with a short video link: cricket, singing, dance, anchoring, acting and more.',
+    'SPECTS looks for young players and performers in colleges and universities across India. Apply with a short video link: cricket, singing, dance, anchoring, acting and more.',
     '/talent', ['og_title' => 'SPECTS Talent Search · Apply now']);
 ?>
 <main id="main" class="page">

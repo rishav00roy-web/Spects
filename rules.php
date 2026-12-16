@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/inc/layout.php';
 page_head('UPL Season 01 rules, FAQ and downloads · SPECTS',
-    'Who can enter the University Premier League, the last date, match dates, entry fee and rules, with the rules and entry form to download.',
+    'Who can enter the All India University Premier League, the last date, match dates, entry fee and rules, with the rules and entry form to download.',
     '/rules', ['og_title' => 'UPL Season 01 · Rules and FAQ']);
 ?>
 <main id="main" class="page">

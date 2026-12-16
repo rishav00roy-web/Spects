@@ -1,13 +1,13 @@
 <?php
 require_once __DIR__ . '/inc/layout.php';
-page_head('Sponsor the University Premier League · SPECTS',
-    'Put your brand in front of 16 universities, their students and families, and Patna\'s press for ten days of university cricket. Send a sponsorship enquiry to SPECTS.',
+page_head('Sponsor the All India University Premier League · SPECTS',
+    'Put your brand in front of universities from across India, their students and families, and the national and local press for ten days of university cricket. Send a sponsorship enquiry to SPECTS.',
     '/sponsors', ['og_title' => 'Sponsor UPL Season 01 · SPECTS']);
 ?>
 <main id="main" class="page">
   <header class="page__head">
     <h1 class="h2" data-hi="प्रायोजक और साथी">Sponsors and partners</h1>
-    <p class="lede" data-hi="16 विश्वविद्यालय, उनके छात्र और परिवार, और पटना का मीडिया: दस दिनों तक, आपके ब्रांड के साथ।">16 universities, their students and families, and Patna's press: ten days of cricket, with your brand on it.</p>
+    <p class="lede" data-hi="पूरे भारत के विश्वविद्यालय, उनके छात्र और परिवार, और मीडिया: दस दिनों तक, आपके ब्रांड के साथ।">Universities from across India, their students and families, and the press: ten days of cricket, with your brand on it.</p>
   </header>
 
   <section class="block" id="our-sponsors" hidden aria-labelledby="os-title">
@@ -18,10 +18,10 @@ page_head('Sponsor the University Premier League · SPECTS',
   <section class="block" aria-labelledby="why-title">
     <h2 id="why-title" class="h3" data-hi="UPL के साथ क्यों जुड़ें">Why partner with UPL</h2>
     <ul class="ticks">
-      <li data-hi="बिहार के सरकारी और निजी विश्वविद्यालयों की 16 टीमें, 7 से 17 मार्च 2027 तक पटना में।">16 teams from government and private universities, playing in Patna from 7 to 17 March 2027.</li>
+      <li data-hi="देश भर के सरकारी और निजी विश्वविद्यालयों की 16 से ज़्यादा टीमें, 7 से 17 मार्च 2027 तक पटना में।">More than 16 teams from government and private universities across India, playing in Patna from 7 to 17 March 2027.</li>
       <li data-hi="7 दिसंबर 2026 की प्रेस कॉन्फ़्रेंस से ही प्रिंट, इलेक्ट्रॉनिक और डिजिटल मीडिया की नज़र में।">Covered by print, electronic and digital media since the 7 December 2026 press conference.</li>
       <li data-hi="मैदान, जर्सी, स्कोर अपडेट, इस वेबसाइट और सोशल मीडिया पर आपके ब्रांड की जगह।">Your brand at the ground, on jerseys, on score updates, on this website and on social media.</li>
-      <li data-hi="युवा प्रतिभा और विश्वविद्यालयों के गौरव से जुड़ने का मौका।">A link with young talent and university pride that people in Bihar care about.</li>
+      <li data-hi="युवा प्रतिभा और विश्वविद्यालयों के गौरव से जुड़ने का मौका।">A link with young talent and university pride that people across India care about.</li>
     </ul>
   </section>
 

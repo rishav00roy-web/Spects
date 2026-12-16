@@ -58,19 +58,17 @@ function page_head(string $title, string $desc, string $path, array $opt = []): 
     <img src="/assets/spects-crest.webp" alt="" width="36" height="34">
     <span>SPECTS</span>
   </a>
+  <nav id="nav-links" class="nav__links" aria-label="Main">
+<?php foreach ([['/upl', 'UPL 2027', 'UPL 2027'], ['/rules', 'Rules', 'नियम'], ['/gallery', 'Gallery', 'गैलरी'], ['/sponsors', 'Sponsors', 'प्रायोजक'], ['/talent', 'Talent Search', 'टैलेंट सर्च']] as [$href, $en, $hi]): ?>
+    <a href="<?= $href ?>" data-hi="<?= $hi ?>"<?= $path === $href ? ' aria-current="page"' : '' ?>><?= $en ?></a>
+<?php endforeach; ?>
+    <a class="nav__call" href="tel:+917488511660" data-hi="कॉल करें: 74885 11660">Call 74885 11660</a>
+  </nav>
   <div class="nav__right">
     <button class="nav__lang" type="button" data-lang-toggle lang="hi">हिंदी</button>
-    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" data-hi="मेनू">Menu</button>
+    <a class="btn btn--gold nav__cta" href="/#register" data-hi="पंजीकरण">Register</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu" data-hi-aria-label="मेनू"><span></span><span></span></button>
   </div>
-  <nav id="nav-links" class="nav__links" aria-label="Main">
-    <a href="/upl" data-hi="UPL 2027">UPL 2027</a>
-    <a href="/#register" data-hi="पंजीकरण">Register</a>
-    <a href="/rules" data-hi="नियम">Rules</a>
-    <a href="/gallery" data-hi="गैलरी">Gallery</a>
-    <a href="/sponsors" data-hi="प्रायोजक">Sponsors</a>
-    <a href="/talent" data-hi="टैलेंट सर्च">Talent Search</a>
-    <a class="nav__call" href="tel:+917488511660" data-hi="कॉल 74885 11660">Call 74885 11660</a>
-  </nav>
 </header>
 <div class="live" id="live" hidden aria-live="polite"></div>
 <?php
@@ -90,28 +88,45 @@ function page_foot(array $opt = []): void
   </div>
 </section>
 <footer class="foot">
-  <div class="foot__brand">
-    <img src="/assets/spects-crest.webp" alt="" width="64" height="61" loading="lazy">
-    <div>
-      <p class="foot__word">SPECTS</p>
-      <p data-hi="एक इवेंट्स और टैलेंट सर्च समूह">An Events &amp; Talent Search Group</p>
+  <div class="foot__top">
+    <div class="foot__brand">
+      <a class="foot__logo" href="/" aria-label="SPECTS home"><img src="/assets/spects-crest.webp" alt="" width="56" height="53" loading="lazy"><span class="foot__word">SPECTS</span></a>
+      <p data-hi="सरदार पटेल इवेंट्स कम टैलेंट सर्च, ऑल इंडिया यूनिवर्सिटी प्रीमियर लीग के आयोजक।">Sardar Patel Events cum Talent Search, organisers of the All India University Premier League.</p>
+    </div>
+    <nav class="foot__nav" aria-label="Footer">
+      <div>
+        <h2 class="foot__h">UPL 2027</h2>
+        <ul>
+          <li><a href="/#register" data-hi="टीम का पंजीकरण करें">Register a team</a></li>
+          <li><a href="/upl#fixtures" data-hi="मैच और नतीजे">Fixtures and results</a></li>
+          <li><a href="/upl#points" data-hi="अंक तालिका">Points table</a></li>
+          <li><a href="/upl#teams" data-hi="टीमें">Teams</a></li>
+          <li><a href="/rules" data-hi="नियम और सवाल-जवाब">Rules and FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot__h">SPECTS</h2>
+        <ul>
+          <li><a href="/talent" data-hi="टैलेंट सर्च">Talent search</a></li>
+          <li><a href="/volunteer" data-hi="वॉलंटियर बनें">Volunteer</a></li>
+          <li><a href="/sponsors" data-hi="प्रायोजक बनें">Become a sponsor</a></li>
+          <li><a href="/gallery" data-hi="गैलरी और मीडिया">Gallery and media</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="foot__contact">
+      <h2 class="foot__h" data-hi="संपर्क">Contact</h2>
+      <address><span data-hi="कृष्णा पटेल, निदेशक">Krishna Patel, Director</span><br><span data-hi="पटना, बिहार">Patna, Bihar</span></address>
+      <a class="foot__phone" href="tel:+917488511660">+91 74885 11660</a>
+      <a href="https://wa.me/917488511660" target="_blank" rel="noopener" data-hi="WhatsApp पर संदेश भेजें">Message on WhatsApp</a>
     </div>
   </div>
-  <div class="foot__contact">
-    <p><strong data-hi="कृष्णा पटेल">Krishna Patel</strong>, <span data-hi="निदेशक">Director</span></p>
-    <p><a href="tel:+917488511660">+91 74885 11660</a></p>
-    <p data-hi="पटना, बिहार">Patna, Bihar</p>
-  </div>
-  <nav class="foot__links" aria-label="More">
-    <a href="/upl" data-hi="टीमें, मैच और अंक तालिका">Teams, fixtures and points</a>
-    <a href="/rules" data-hi="नियम और सवाल-जवाब">Rules and FAQ</a>
-    <a href="/gallery" data-hi="गैलरी और मीडिया">Gallery and media</a>
-    <a href="/sponsors" data-hi="प्रायोजक बनें">Become a sponsor</a>
-    <a href="/talent" data-hi="टैलेंट सर्च">Talent search</a>
-    <a href="/volunteer" data-hi="वॉलंटियर बनें">Volunteer</a>
+  <div class="foot__base">
+    <p>© 2026 Sardar Patel Events cum Talent Search</p>
     <a href="/privacy" data-hi="गोपनीयता">Privacy</a>
-  </nav>
-  <p class="foot__legal">© 2026 Sardar Patel Events cum Talent Search</p>
+    <p data-hi="डिज़ाइन और डेवलपमेंट: Lios Labs">Designed and developed by Lios Labs</p>
+    <a class="foot__up" href="#top" data-hi="ऊपर जाएँ">Back to top</a>
+  </div>
 </footer>
 <div class="dock" aria-label="Quick actions">
   <a class="btn btn--gold" href="/#register" data-hi="टीम पंजीकरण">Register team</a>

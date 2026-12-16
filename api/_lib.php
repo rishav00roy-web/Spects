@@ -123,8 +123,8 @@ function seed(PDO $pdo): void
          'टीम भेजने की अंतिम तिथि क्या है?', '27 जनवरी 2027। उससे पहले इस वेबसाइट पर पंजीकरण करें, SPECTS आपको पूरा प्रवेश फ़ॉर्म और नियम भेजेगा।'],
         ['When and where are the matches?', 'From 7 to 17 March 2027 in Patna, Bihar. The grand finale is on 17 March. The ground and the fixture list will be posted here.',
          'मैच कब और कहाँ होंगे?', '7 से 17 मार्च 2027, पटना, बिहार में। फ़ाइनल 17 मार्च को। मैदान और मैचों की सूची यहीं दी जाएगी।'],
-        ['How many teams play?', '16 university teams play in Season 01.',
-         'कितनी टीमें खेलेंगी?', 'सीज़न 01 में 16 विश्वविद्यालय टीमें खेलेंगी।'],
+        ['Which universities can enter?', 'Government and private universities from anywhere in India. More than 16 teams will play in Season 01.',
+         'कौन से विश्वविद्यालय भाग ले सकते हैं?', 'भारत के किसी भी राज्य के सरकारी और निजी विश्वविद्यालय। सीज़न 01 में 16 से ज़्यादा टीमें खेलेंगी।'],
         ['Who do I call with questions?', 'Krishna Patel, Director, on +91 74885 11660. You can also message on WhatsApp.',
          'सवालों के लिए किससे बात करें?', 'कृष्णा पटेल, निदेशक, +91 74885 11660 पर। आप WhatsApp पर भी संदेश भेज सकते हैं।'],
     ];
@@ -134,9 +134,9 @@ function seed(PDO $pdo): void
     $now = date('Y-m-d H:i:s');
     $st = $pdo->prepare("INSERT INTO news (title, body, title_hi, body_hi, published_on, created_at) VALUES (?,?,?,?,?,?)");
     $st->execute(['UPL Season 01 announced to the press',
-        'SPECTS presented the University Premier League to print, electronic and digital media at Hotel Matrya International, Boring Road, Patna: 16 university teams, matches from 7 to 17 March 2027.',
+        'SPECTS presented the All India University Premier League to print, electronic and digital media at Hotel Matrya International, Boring Road, Patna: university teams from across India, matches from 7 to 17 March 2027.',
         'UPL सीज़न 01 की प्रेस में घोषणा',
-        'SPECTS ने होटल Matrya International, बोरिंग रोड, पटना में प्रिंट, इलेक्ट्रॉनिक और डिजिटल मीडिया के सामने यूनिवर्सिटी प्रीमियर लीग प्रस्तुत की: 16 विश्वविद्यालय टीमें, 7 से 17 मार्च 2027 तक मैच।',
+        'SPECTS ने होटल Matrya International, बोरिंग रोड, पटना में प्रिंट, इलेक्ट्रॉनिक और डिजिटल मीडिया के सामने ऑल इंडिया यूनिवर्सिटी प्रीमियर लीग प्रस्तुत की: पूरे भारत की विश्वविद्यालय टीमें, 7 से 17 मार्च 2027 तक मैच।',
         '2026-12-07', $now]);
     $st->execute(['spects.in is live',
         'Our official website opens with UPL Season 01 registrations. News, fixtures and results will be posted here first.',
