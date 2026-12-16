@@ -79,12 +79,10 @@
     $$(".register, form[data-form], .done").forEach((f) => io.observe(f));
   }
 
-  // ---- settings-driven bits: announcement strip, WhatsApp number, social links, sponsors, news ----
+  // ---- settings-driven bits: WhatsApp number, social links, sponsors, news ----
   site.then((d) => {
     if (!d) return;
     const s = d.settings;
-    const strip = $("#strip");
-    if (strip && s.banner_text) { strip.textContent = s.banner_text; strip.hidden = false; document.body.classList.add("has-strip"); }
     if (s.whatsapp) $$('a[href^="https://wa.me/"]').forEach((a) => { a.href = a.href.replace(/wa\.me\/\d+/, `wa.me/${s.whatsapp}`); });
     let anySocial = false;
     $$("[data-social]").forEach((a) => {

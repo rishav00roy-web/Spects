@@ -56,11 +56,11 @@ mm.add({
   gsap.timeline({ defaults: { ease: "expo.out" } })
     .fromTo(".hero__bg img", { filter: "brightness(.15) saturate(.6)", scale: 1.12 },
       { filter: "brightness(1) saturate(1)", scale: 1, duration: 2.4, ease: "power2.out" })
-    .from(".hero__crest", { autoAlpha: 0, scale: 0.85, filter: "blur(8px)", duration: 1.1 }, 0.35)
-    .from(word.chars, { yPercent: 110, duration: 1.1, stagger: 0.06 }, 0.5)
-    .from([".hero__name", ".hero__hi", ".hero__line"], { autoAlpha: 0, y: 14, duration: 0.8, stagger: 0.08 }, 0.9)
-    .from(".pass", { autoAlpha: 0, y: 40, duration: 1.1 }, 1.0)
-    .from(".count__ball", { rotation: -540, x: 120, autoAlpha: 0, duration: 1.6, ease: "power3.out" }, 1.2);
+    .from(".hero__crest", { autoAlpha: 0, scale: 0.94, filter: "blur(6px)", duration: 0.9 }, 0.25)
+    .from(word.chars, { yPercent: 110, duration: 0.9, stagger: { each: 0.05, ease: "power1.in" } }, 0.35)
+    .from([".hero__name", ".hero__hi", ".hero__line"], { autoAlpha: 0, y: 10, duration: 0.6, stagger: 0.06 }, 0.7)
+    .from(".pass", { autoAlpha: 0, y: 24, duration: 0.8 }, 0.8)
+    .from(".count__ball", { rotation: -360, x: 80, autoAlpha: 0, duration: 1.2, ease: "power3.out" }, 0.95);
 
   // Scrolling the page keeps the gold ball turning.
   gsap.to(".count__ball", { rotation: "+=360", ease: "none",
@@ -82,15 +82,15 @@ mm.add({
 
   // Ticket settles in.
   gsap.from(".ticket", {
-    rotation: wide ? -6 : -2, y: 50, autoAlpha: 0, duration: 1.1, ease: "expo.out",
-    scrollTrigger: { trigger: ".ticket", start: "top 88%", toggleActions: "play none none reverse" },
+    rotation: wide ? -4 : -2, y: 32, autoAlpha: 0, duration: 0.8, ease: "expo.out",
+    scrollTrigger: { trigger: ".ticket", start: "top 88%", once: true },
   });
 
   // Photos open like a curtain as they arrive.
   ScrollTrigger.batch(".work__img", {
     start: "top 88%", once: true,
     onEnter: (els) => gsap.fromTo(els, { clipPath: "inset(18% 8% 18% 8% round 14px)" },
-      { clipPath: "inset(0% 0% 0% 0% round 14px)", duration: 1.2, ease: "expo.out", stagger: 0.1 }),
+      { clipPath: "inset(0% 0% 0% 0% round 14px)", duration: 0.9, ease: "expo.out", stagger: 0.08 }),
   });
 
   return () => word.revert();

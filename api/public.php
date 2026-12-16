@@ -22,7 +22,7 @@ function public_settings(): array
 {
     $s = settings();
     $keys = ['launch_at', 'entries_close', 'first_ball', 'finale', 'registrations_open', 'entry_fee', 'whatsapp', 'phone',
-        'whatsapp_channel', 'instagram', 'youtube', 'facebook', 'venue_name', 'venue_address', 'venue_notes', 'voting_open', 'banner_text'];
+        'whatsapp_channel', 'instagram', 'youtube', 'facebook', 'venue_name', 'venue_address', 'venue_notes', 'voting_open'];
     $out = [];
     foreach ($keys as $k) $out[$k] = (string)($s[$k] ?? '');
     return $out;

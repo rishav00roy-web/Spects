@@ -488,13 +488,12 @@ function page_qr(): void
 function page_settings(): void
 {
     $fields = [
-        'Dates' => [['launch_at', 'Website opens (full site replaces the banner)', 'datetime'], ['entries_close', 'Team entries close', 'datetime'], ['first_ball', 'First match', 'datetime'], ['finale', 'Grand finale date', 'date'],
+        'Dates' => [['launch_at', 'Website opens (full site replaces the banner; leave empty until you have a time)', 'datetime'], ['entries_close', 'Team entries close', 'datetime'], ['first_ball', 'First match', 'datetime'], ['finale', 'Grand finale date', 'date'],
             ['registrations_open', 'Accept team entries', 'select', ['1' => 'Yes', '0' => 'No']]],
         'Entry fee (leave 0 for no fee)' => [['entry_fee', 'Fee in rupees', 'number'], ['upi_id', 'UPI ID that receives the fee, e.g. spects@sbi', 'text'], ['upi_name', 'Name shown in the UPI app', 'text']],
         'Contact and social' => [['phone', 'Phone number shown on the site', 'text'], ['whatsapp', 'WhatsApp number with 91, digits only', 'text'], ['whatsapp_channel', 'WhatsApp Channel link', 'url'], ['instagram', 'Instagram link', 'url'], ['youtube', 'YouTube link', 'url'], ['facebook', 'Facebook link', 'url'], ['alert_email', 'Email for new-entry alerts', 'text']],
         'Venue' => [['venue_name', 'Ground name', 'text'], ['venue_address', 'Address (also used for the map)', 'text'], ['venue_notes', 'Entry, parking and other notes', 'textarea']],
         'Matches' => [['overs', 'Overs per innings (for net run rate)', 'number'], ['voting_open', 'Fan vote open', 'select', ['0' => 'No', '1' => 'Yes']]],
-        'Announcement strip' => [['banner_text', 'Short line shown at the top of the site (leave empty to hide)', 'text']],
     ];
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!empty($_POST['new_password'])) {

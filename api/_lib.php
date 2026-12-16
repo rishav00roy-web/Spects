@@ -148,7 +148,7 @@ function seed(PDO $pdo): void
 // ---- settings -------------------------------------------------------------
 
 const SETTING_DEFAULTS = [
-    'launch_at' => '2026-12-17 18:00',      // when spects.in switches from the banner to the full site (IST)
+    'launch_at' => '',      // when spects.in switches from the banner to the full site (IST); empty = banner, no clock
     'entries_close' => '2027-01-27 23:59',
     'first_ball' => '2027-03-07 09:00',
     'finale' => '2027-03-17',
@@ -168,7 +168,6 @@ const SETTING_DEFAULTS = [
     'venue_notes' => '',
     'overs' => '20',
     'voting_open' => '0',
-    'banner_text' => '',
 ];
 
 function settings(): array

@@ -1,6 +1,6 @@
 <?php
 // spects.in front door. Before the launch time (Settings → "Website opens") it shows the launch banner
-// with a countdown; from that moment it shows the full site. Add ?preview=1 to see the full site early.
+// with a countdown once an opening time is set; from that moment it shows the full site. Add ?preview=1 to see the full site early.
 require_once __DIR__ . '/inc/layout.php';
 
 header('Cache-Control: no-cache');
@@ -9,7 +9,9 @@ if (launched() || isset($_GET['preview'])) {
     exit;
 }
 
-$at = '2026-12-17 18:00';
-try { $at = setting('launch_at') ?: $at; } catch (Throwable $e) { /* keep default */ }
-$iso = date('c', strtotime($at . ' Asia/Kolkata'));
+// The countdown clock only runs once an opening time is set in Settings.
+$at = '';
+try { $at = trim((string)setting('launch_at')); } catch (Throwable $e) { /* no time: no clock */ }
+$t = $at === '' ? false : strtotime($at . ' Asia/Kolkata');
+$iso = $t === false ? '' : date('c', $t);
 echo preg_replace('/data-launch="[^"]*"/', 'data-launch="' . htmlspecialchars($iso, ENT_QUOTES) . '"', (string)file_get_contents(__DIR__ . '/index.html'), 1);

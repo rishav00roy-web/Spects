@@ -6,12 +6,14 @@ function e($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'
 
 function launched(): bool
 {
-    $at = '2026-12-17 18:00';
+    // No opening time set yet = keep showing the banner.
+    $at = '';
     try {
         require_once dirname(__DIR__) . '/api/_lib.php';
-        $at = setting('launch_at') ?: $at;
-    } catch (Throwable $e) { /* database down: keep the default time */ }
-    return time() >= strtotime($at . ' Asia/Kolkata');
+        $at = trim((string)setting('launch_at'));
+    } catch (Throwable $e) { /* database down: keep the banner */ }
+    $t = $at === '' ? false : strtotime($at . ' Asia/Kolkata');
+    return $t !== false && time() >= $t;
 }
 
 function page_head(string $title, string $desc, string $path, array $opt = []): void
@@ -51,7 +53,6 @@ function page_head(string $title, string $desc, string $path, array $opt = []): 
 </head>
 <body class="<?= e($opt['body'] ?? 'sub') ?>">
 <a class="skip" href="#main" data-hi="मुख्य भाग पर जाएँ">Skip to content</a>
-<p class="strip" id="strip" hidden></p>
 <header class="nav" id="top">
   <a class="nav__brand" href="/" aria-label="SPECTS home">
     <img src="/assets/spects-crest.webp" alt="" width="36" height="34">
