@@ -69,14 +69,14 @@
     const done = data.fixtures.filter((m) => m.potm).reverse();
     if (done.length) {
       $("#potm").innerHTML = done.map((m) => `<figure class="card-p">
-        ${m.potm_photo ? `<img src="${esc(m.potm_photo)}" alt="${esc(m.potm)}" loading="lazy">` : `<div class="card-p__ph" aria-hidden="true">★</div>`}
+        ${m.potm_photo ? `<img src="${esc(m.potm_photo)}" alt="${esc(m.potm)}" loading="lazy">` : `<div class="card-p__ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="40%" height="40%" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></div>`}
         <figcaption><span class="card-p__k">${t("Player of the match", "प्लेयर ऑफ़ द मैच")}</span><b>${esc(m.potm)}</b>${m.potm_note ? `<span>${esc(m.potm_note)}</span>` : ""}
         <small>${esc(teamName(m.a.team))} v ${esc(teamName(m.b.team))} · ${esc(fmtDate(m.starts_at, { day: "numeric", month: "short" }))}</small></figcaption></figure>`).join("");
     }
     const vote = $("#vote");
     if (data.settings.voting_open === "1" && data.candidates.length) {
       $("#cands").innerHTML = data.candidates.map((c) => `<label class="cand"><input type="radio" name="candidate" value="${c.id}" required>
-        ${c.photo ? `<img src="${esc(c.photo)}" alt="" loading="lazy">` : `<span class="cand__ph" aria-hidden="true">★</span>`}
+        ${c.photo ? `<img src="${esc(c.photo)}" alt="" loading="lazy">` : `<span class="cand__ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="40%" height="40%" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span>`}
         <span><b>${esc(c.name)}</b><small>${esc(c.team)}</small><small>${c.votes} ${t("votes", "वोट")}</small></span></label>`).join("");
       vote.hidden = false;
     } else vote.hidden = true;
