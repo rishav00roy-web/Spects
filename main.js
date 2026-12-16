@@ -58,7 +58,7 @@ mm.add({
       { filter: "brightness(1) saturate(1)", scale: 1, duration: 2.4, ease: "power2.out" })
     .from(".hero__crest", { autoAlpha: 0, scale: 0.94, filter: "blur(6px)", duration: 0.9 }, 0.25)
     .from(word.chars, { yPercent: 110, duration: 0.9, stagger: { each: 0.05, ease: "power1.in" } }, 0.35)
-    .from([".hero__name", ".hero__hi", ".hero__line"], { autoAlpha: 0, y: 10, duration: 0.6, stagger: 0.06 }, 0.7)
+    .from(".hero__name", { autoAlpha: 0, y: 10, duration: 0.6 }, 0.7)
     .from(".pass", { autoAlpha: 0, y: 24, duration: 0.8 }, 0.8)
     .from(".count__ball", { rotation: -360, x: 80, autoAlpha: 0, duration: 1.2, ease: "power3.out" }, 0.95);
 

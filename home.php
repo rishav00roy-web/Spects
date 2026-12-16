@@ -36,9 +36,7 @@ page_head(
   <div class="hero__brand">
     <img class="hero__crest" src="/assets/spects-crest.webp" alt="SPECTS crest with a portrait of Sardar Vallabhbhai Patel" width="545" height="518">
     <h1 id="hero-title" class="hero__word">SPECTS</h1>
-    <p class="hero__name">Sardar Patel Events cum Talent Search</p>
-    <p class="hero__hi" lang="hi">सरदार पटेल इवेंट्स कम टैलेंट सर्च</p>
-    <p class="hero__line" data-hi="पटना, बिहार का एक इवेंट्स और टैलेंट सर्च समूह।">An events &amp; talent search group from Patna, Bihar.</p>
+    <p class="hero__name" data-hi="सरदार पटेल इवेंट्स कम टैलेंट सर्च · पटना">Sardar Patel Events cum Talent Search · Patna</p>
   </div>
   <aside class="pass" aria-labelledby="pass-title">
     <div class="pass__top">
