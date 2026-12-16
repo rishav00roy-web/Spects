@@ -569,3 +569,10 @@ body{line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing
   .nav,.dock,.live,.pass{background:var(--night);-webkit-backdrop-filter:none;backdrop-filter:none}
   .pass{background:var(--navy)}
 }
+
+/* Lenis smooth scroll (from lenis.css) */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}

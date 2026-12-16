@@ -124,6 +124,8 @@ function page_foot(array $opt = []): void
 </div>
 <script src="/js/site.js?v=2" defer></script>
 <?= $opt['scripts'] ?? '' ?>
+<script src="/js/lenis.min.js" defer></script>
+<script src="/js/smooth.js?v=1" defer></script>
 </body>
 </html>
 <?php
