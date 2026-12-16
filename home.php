@@ -64,10 +64,8 @@ page_head(
 
 <section class="upl" id="upl" aria-labelledby="upl-title">
   <div class="upl__copy">
-    <p class="upl__hi" lang="hi">विश्वविद्यालय क्रिकेट का महाकुंभ</p>
     <h2 id="upl-title" class="h2" data-hi="सोलह विश्वविद्यालय। एक ट्रॉफी। पटना में दस दिन।">Sixteen universities. One trophy. Ten days in Patna.</h2>
     <p class="lede" data-hi="यूनिवर्सिटी प्रीमियर लीग सरकारी और निजी विश्वविद्यालयों की क्रिकेट टीमों को एक मैदान पर, एक खिताब के लिए लाती है। सीज़न 01 की शुरुआत 7 मार्च 2027 को होगी और 17 मार्च को ग्रैंड फ़ाइनल होगा।">The University Premier League brings government and private university cricket teams to one ground, for one title. Season 01 opens on 7 March 2027 and ends with the grand finale on 17 March.</p>
-    <p class="lede lede--hi" lang="hi">16 विश्वविद्यालय टीमें · प्रतिभा को अवसर · विश्वविद्यालयों का गौरव</p>
     <p><a class="btn btn--ghost" href="/rules" data-hi="नियम और सवाल-जवाब पढ़ें">Read the rules and FAQ</a></p>
   </div>
   <div class="ticket" aria-label="UPL Season 01 at a glance">
