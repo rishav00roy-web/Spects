@@ -2,10 +2,16 @@
 // Shared page frame for the public pages: <head>, top bar, footer and phone dock.
 // Text carries data-hi="..." with the Hindi version; js/site.js swaps it when the visitor picks Hindi.
 
+// Site down for work: true shows only the launch banner on / and sends every other public page there.
+// Set back to false to bring the full site back.
+const SITE_DOWN = true;
+if (SITE_DOWN && !in_array(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), ['/', '/index.php'], true)) { header('Location: /', true, 302); exit; }
+
 function e($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
 function launched(): bool
 {
+    if (SITE_DOWN) return false;
     // The site is open. Only a future opening time in Settings brings the banner back until then.
     $at = '';
     try {

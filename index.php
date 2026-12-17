@@ -4,7 +4,7 @@
 require_once __DIR__ . '/inc/layout.php';
 
 header('Cache-Control: no-cache');
-if (launched() || isset($_GET['preview'])) {
+if (launched() || (isset($_GET['preview']) && !SITE_DOWN)) {
     require __DIR__ . '/home.php';
     exit;
 }
