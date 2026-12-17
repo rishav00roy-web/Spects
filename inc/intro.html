@@ -1,28 +1,25 @@
-<!-- Launch intro: plays once per visitor on launch night, then the site. -->
+<!-- Launch intro: plays with sound, then the site opens. Once per visitor on launch night. -->
 <div class="intro" id="intro" role="dialog" aria-label="SPECTS website inauguration video" hidden>
-  <video id="intro-v" src="/assets/launch-intro-v1.mp4" poster="/assets/launch-intro-v1.jpg" muted playsinline preload="auto"></video>
-  <div class="intro__bar">
-    <button type="button" id="intro-sound">Sound on</button>
-    <button type="button" id="intro-skip">Skip</button>
-  </div>
+  <video id="intro-v" src="/assets/launch-intro-v1.mp4" poster="/assets/launch-intro-v1.jpg" playsinline preload="auto"></video>
+  <button type="button" class="intro__tap" id="intro-tap" hidden><span>Tap to watch the inauguration</span></button>
 </div>
 <style>
 .intro{position:fixed;inset:0;z-index:1000;background:#000;display:grid;place-items:center}
-.intro[hidden]{display:none}
+.intro[hidden],.intro [hidden]{display:none}
 .intro video{width:100%;height:100%;object-fit:contain;background:#000}
-.intro__bar{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px}
-.intro__bar button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgb(255 255 255/.35);background:rgb(0 0 0/.55);color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer}
-.intro__bar button:focus-visible{outline:2px solid #ffcf70;outline-offset:3px}
+.intro__tap{position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgb(0 0 0/.35);cursor:pointer}
+.intro__tap span{padding:16px 28px;border-radius:999px;background:#f4ac2e;color:#0b1838;font:600 18px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.intro__tap:focus-visible span{outline:2px solid #fff;outline-offset:4px}
 </style>
 <script>
 window.spectsIntro=function(done){
-  var box=document.getElementById("intro"),v=document.getElementById("intro-v"),ended=false;
-  function finish(){if(ended)return;ended=true;try{localStorage.setItem("spects-intro","1")}catch(e){}box.hidden=true;v.pause();document.documentElement.style.overflow="";done&&done()}
+  var box=document.getElementById("intro"),v=document.getElementById("intro-v"),tap=document.getElementById("intro-tap"),ended=false,guard;
+  function finish(){if(ended)return;ended=true;clearTimeout(guard);try{localStorage.setItem("spects-intro","1")}catch(e){}box.hidden=true;document.documentElement.style.overflow="";done&&done()}
+  function start(){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){tap.hidden=false});}
   box.hidden=false;document.documentElement.style.overflow="hidden";
-  document.getElementById("intro-skip").onclick=finish;
-  document.getElementById("intro-sound").onclick=function(){v.muted=false;v.currentTime=0;v.play();this.hidden=true};
+  tap.onclick=function(){tap.hidden=true;start()};
+  v.onplaying=function(){tap.hidden=true;clearTimeout(guard);guard=setTimeout(finish,(v.duration||10)*1000+15000)};
   v.onended=finish;v.onerror=finish;
-  var p=v.play();if(p&&p.catch)p.catch(function(){});
-  setTimeout(finish,30000);
+  start();
 };
 </script>
