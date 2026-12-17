@@ -152,6 +152,7 @@ function page_foot(array $opt = []): void
       <h2 class="foot__h" data-hi="संपर्क">Contact</h2>
       <address><span data-hi="कृष्णा पटेल, निदेशक">Krishna Patel, Director</span><br><span data-hi="पटना, बिहार">Patna, Bihar</span></address>
       <a class="foot__phone" href="tel:+917488511660">+91 74885 11660</a>
+      <a href="mailto:support@spects.in">support@spects.in</a>
       <a href="https://wa.me/917488511660" target="_blank" rel="noopener" data-hi="WhatsApp पर संदेश भेजें">Message on WhatsApp</a>
     </div>
   </div>

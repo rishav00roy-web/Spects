@@ -4,7 +4,7 @@ $ld = [
     '@context' => 'https://schema.org',
     '@graph' => [
         ['@type' => 'Organization', '@id' => 'https://spects.in/#org', 'name' => 'SPECTS (Sardar Patel Events cum Talent Search)', 'alternateName' => 'SPECTS',
-            'url' => 'https://spects.in/', 'logo' => 'https://spects.in/assets/icon-512.png', 'telephone' => '+91-7488511660',
+            'url' => 'https://spects.in/', 'logo' => 'https://spects.in/assets/icon-512.png', 'telephone' => '+91-7488511660', 'email' => 'support@spects.in',
             'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Patna', 'addressRegion' => 'Bihar', 'addressCountry' => 'IN']],
         ['@type' => 'SportsEvent', 'name' => 'University Premier League (UPL) Season 01', 'sport' => 'Cricket',
             'startDate' => '2027-03-07', 'endDate' => '2027-03-17', 'eventStatus' => 'https://schema.org/EventScheduled',

@@ -14,7 +14,7 @@ page_head('Privacy · SPECTS', 'What spects.in collects, why, and how to ask for
   <h2 class="h4" data-hi="जानकारी कहाँ रखी जाती है">Where it is kept</h2>
   <p data-hi="इस वेबसाइट के सर्वर पर, भारत में, सुरक्षित रूप से। सिर्फ़ SPECTS की टीम इसे देख सकती है।">On this website's server in India, protected by a password. Only the SPECTS team can see it.</p>
   <h2 class="h4" data-hi="अपनी जानकारी हटवाना">Getting your details deleted</h2>
-  <p data-hi="अपनी जानकारी देखने, सुधारने या हटवाने के लिए +91 74885 11660 पर कॉल या WhatsApp करें।">To see, correct or delete your details, call or WhatsApp +91 74885 11660.</p>
+  <p data-hi="अपनी जानकारी देखने, सुधारने या हटवाने के लिए +91 74885 11660 पर कॉल या WhatsApp करें, या support@spects.in पर ईमेल करें।">To see, correct or delete your details, call or WhatsApp +91 74885 11660, or email support@spects.in.</p>
   <h2 class="h4" data-hi="वीडियो और नक्शे">Videos and maps</h2>
   <p data-hi="गैलरी के YouTube वीडियो तभी लोड होते हैं जब आप उन्हें चलाते हैं, और स्थान पेज पर Google Maps दिखता है। ये सेवाएँ अपने नियमों के अनुसार चलती हैं।">YouTube videos in the gallery load only when you play them, and the venue page shows Google Maps. Those services follow their own privacy rules.</p>
 </main>
