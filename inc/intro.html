@@ -4,9 +4,10 @@
   <button type="button" class="intro__tap" id="intro-tap" hidden><span>Tap to watch the inauguration</span></button>
 </div>
 <style>
-.intro{position:fixed;inset:0;z-index:1000;background:#000;display:grid;place-items:center}
+.intro{position:fixed;inset:0;z-index:1000;background:#070c1c;display:grid;place-items:center}
 .intro[hidden],.intro [hidden]{display:none}
-.intro video{width:100%;height:100%;object-fit:contain;background:#000}
+.intro video{width:100%;height:100%;object-fit:contain;background:#070c1c;transition:opacity .5s ease}
+.intro.is-out video{opacity:0}
 .intro__tap{position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgb(0 0 0/.35);cursor:pointer}
 .intro__tap span{padding:16px 28px;border-radius:999px;background:#f4ac2e;color:#0b1838;font:600 18px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 .intro__tap:focus-visible span{outline:2px solid #fff;outline-offset:4px}
@@ -19,6 +20,8 @@ window.spectsIntro=function(done){
   box.hidden=false;document.documentElement.style.overflow="hidden";
   tap.onclick=function(){tap.hidden=true;start()};
   v.onplaying=function(){tap.hidden=true;clearTimeout(guard);guard=setTimeout(finish,(v.duration||10)*1000+15000)};
+  /* fade to the site colour just before the last frame, so no still image lingers while the site loads */
+  v.ontimeupdate=function(){if(v.duration&&v.duration-v.currentTime<.6&&!box.classList.contains("is-out")){box.classList.add("is-out");setTimeout(finish,500)}};
   v.onended=finish;v.onerror=finish;
   start();
 };
