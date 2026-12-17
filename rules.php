@@ -7,7 +7,7 @@ page_head('UPL Season 01 rules, FAQ and downloads · SPECTS',
 <main id="main" class="page">
   <header class="page__head">
     <h1 class="h2" data-hi="नियम और सवाल-जवाब">Rules and FAQ</h1>
-    <p class="lede" data-hi="टीम भेजने से पहले विश्वविद्यालय जो पूछते हैं, उसके जवाब यहाँ हैं। कुछ और पूछना है? 74885 11660 पर कॉल करें।">What universities ask before they enter a team. Anything else? Call 74885 11660.</p>
+    <p class="lede" data-hi="टीम भेजने से पहले विश्वविद्यालय जो पूछते हैं, उसके जवाब यहाँ हैं। कुछ और पूछना है? 62043 62330 पर कॉल करें।">What universities ask before they enter a team. Anything else? Call 62043 62330.</p>
   </header>
   <section class="block" aria-labelledby="dl-title" id="downloads" hidden>
     <h2 id="dl-title" class="h3" data-hi="डाउनलोड">Downloads</h2>

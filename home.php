@@ -4,7 +4,7 @@ $ld = [
     '@context' => 'https://schema.org',
     '@graph' => [
         ['@type' => 'Organization', '@id' => 'https://spects.in/#org', 'name' => 'SPECTS (Sardar Patel Events cum Talent Search)', 'alternateName' => 'SPECTS',
-            'url' => 'https://spects.in/', 'logo' => 'https://spects.in/assets/icon-512.png', 'telephone' => '+91-7488511660', 'email' => 'support@spects.in',
+            'url' => 'https://spects.in/', 'logo' => 'https://spects.in/assets/icon-512.png', 'telephone' => '+91-6204362330', 'email' => 'support@spects.in',
             'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Patna', 'addressRegion' => 'Bihar', 'addressCountry' => 'IN']],
         ['@type' => 'SportsEvent', 'name' => 'University Premier League (UPL) Season 01', 'sport' => 'Cricket',
             'startDate' => '2027-03-07', 'endDate' => '2027-03-17', 'eventStatus' => 'https://schema.org/EventScheduled',
@@ -167,7 +167,7 @@ page_head(
     <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
     <p class="form__error" role="alert" hidden></p>
     <button class="btn btn--navy" type="submit" data-hi="टीम का पंजीकरण करें">Register the team</button>
-    <p class="register__alt"><span data-hi="बात करना चाहते हैं? निदेशक कृष्णा पटेल को कॉल करें:">Prefer to talk? Call Krishna Patel, Director, on</span> <a href="tel:+917488511660">74885 11660</a>.</p>
+    <p class="register__alt"><span data-hi="बात करना चाहते हैं? निदेशक कृष्णा पटेल को कॉल करें:">Prefer to talk? Call Krishna Patel, Director, on</span> <a href="tel:+916204362330">62043 62330</a>.</p>
   </form>
   <div class="done" id="reg-done" hidden tabindex="-1">
     <p class="done__kicker" data-hi="पंजीकरण हो गया">You're registered</p>

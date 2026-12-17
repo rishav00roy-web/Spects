@@ -507,7 +507,7 @@ function page_settings(): void
             if ($f[2] === 'datetime') $v = str_replace('T', ' ', $v);
             if ($f[2] === 'number') $v = (string)max(0, (int)$v);
             if ($f[2] === 'url' && $v !== '' && !preg_match('~^https?://~', $v)) $v = 'https://' . $v;
-            if ($f[0] === 'whatsapp') $v = preg_replace('/\D/', '', $v) ?: '917488511660';
+            if ($f[0] === 'whatsapp') $v = preg_replace('/\D/', '', $v) ?: '916204362330';
             save_setting($f[0], $v);
         }
         go('?p=settings', 'Settings saved.');

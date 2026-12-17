@@ -190,7 +190,7 @@
     $("[data-ref]", done).textContent = out.ref;
     $(".done__dup", done).hidden = !out.duplicate;
     const msg = `UPL Season 01 team entry ${out.ref}\nUniversity: ${d.university} (${d.uni_type || "-"})\nCity: ${d.city}\nTeam manager: ${d.name}\nMobile: ${d.phone}` + (d.captain ? `\nCaptain: ${d.captain}` : "");
-    $("[data-wa]", done).href = `https://wa.me/${s.whatsapp || "917488511660"}?text=${encodeURIComponent(msg)}`;
+    $("[data-wa]", done).href = `https://wa.me/${s.whatsapp || "916204362330"}?text=${encodeURIComponent(msg)}`;
     const pay = $("[data-pay]", done);
     if (out.fee > 0) { pay.href = `/pay?ref=${encodeURIComponent(out.ref)}`; pay.hidden = false; }
     form.reset();

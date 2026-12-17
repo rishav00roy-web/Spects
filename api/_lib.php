@@ -44,7 +44,7 @@ function q(string $sql, array $args = []): PDOStatement
 }
 
 // Tables are created on first use. Bump SCHEMA_VERSION and add to the list to change them.
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 function migrate(PDO $pdo): void
 {
@@ -111,6 +111,17 @@ function migrate(PDO $pdo): void
         at DATETIME NOT NULL, INDEX(bucket, ip_hash, at)) $t");
 
     if ($v === 0) seed($pdo);
+    if ($v < 2) { // 17 Dec 2026: the only contact number is now 62043 62330.
+        foreach ([['74885 11660', '62043 62330'], ['7488511660', '6204362330']] as [$a, $b]) {
+            $pdo->prepare("UPDATE settings SET v = REPLACE(v, ?, ?)")->execute([$a, $b]);
+            $pdo->prepare("UPDATE faq SET a = REPLACE(a, ?, ?), a_hi = REPLACE(a_hi, ?, ?)")->execute([$a, $b, $a, $b]);
+        }
+        // Social accounts (Rishav, 17 Dec 2026): fill any that admin left empty.
+        foreach (['instagram' => 'https://www.instagram.com/spects.official/', 'youtube' => 'https://www.youtube.com/@spectsofficial',
+                  'facebook' => 'https://www.facebook.com/profile.php?id=61597941620243'] as $k => $url) {
+            $pdo->prepare("UPDATE settings SET v = ? WHERE k = ? AND v = ''")->execute([$url, $k]);
+        }
+    }
     $pdo->prepare("REPLACE INTO settings (k, v) VALUES ('schema_version', ?)")->execute([(string)SCHEMA_VERSION]);
 }
 
@@ -125,8 +136,8 @@ function seed(PDO $pdo): void
          'मैच कब और कहाँ होंगे?', '7 से 17 मार्च 2027, पटना, बिहार में। फ़ाइनल 17 मार्च को। मैदान और मैचों की सूची यहीं दी जाएगी।'],
         ['Which universities can enter?', 'Government and private universities from anywhere in India. More than 16 teams will play in Season 01.',
          'कौन से विश्वविद्यालय भाग ले सकते हैं?', 'भारत के किसी भी राज्य के सरकारी और निजी विश्वविद्यालय। सीज़न 01 में 16 से ज़्यादा टीमें खेलेंगी।'],
-        ['Who do I call with questions?', 'Krishna Patel, Director, on +91 74885 11660. You can also message on WhatsApp.',
-         'सवालों के लिए किससे बात करें?', 'कृष्णा पटेल, निदेशक, +91 74885 11660 पर। आप WhatsApp पर भी संदेश भेज सकते हैं।'],
+        ['Who do I call with questions?', 'Krishna Patel, Director, on +91 62043 62330. You can also message on WhatsApp.',
+         'सवालों के लिए किससे बात करें?', 'कृष्णा पटेल, निदेशक, +91 62043 62330 पर। आप WhatsApp पर भी संदेश भेज सकते हैं।'],
     ];
     $st = $pdo->prepare("INSERT INTO faq (q, a, q_hi, a_hi, sort) VALUES (?,?,?,?,?)");
     foreach ($faq as $i => $f) $st->execute([$f[0], $f[1], $f[2], $f[3], $i]);
@@ -156,10 +167,10 @@ const SETTING_DEFAULTS = [
     'entry_fee' => '0',                     // rupees; 0 hides the payment step
     'upi_id' => '',
     'upi_name' => 'SPECTS',
-    'whatsapp' => '917488511660',
-    'phone' => '+91 74885 11660',
+    'whatsapp' => '916204362330',
+    'phone' => '+91 62043 62330',
     'whatsapp_channel' => '',
-    'instagram' => '',
+    'instagram' => 'https://www.instagram.com/spects.official/',
     'youtube' => 'https://www.youtube.com/@spectsofficial',
     'facebook' => 'https://www.facebook.com/profile.php?id=61597941620243',
     'alert_email' => 'support@spects.in',

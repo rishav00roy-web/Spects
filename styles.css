@@ -483,6 +483,15 @@ html.lenis{scroll-behavior:auto}
 .masthead{position:absolute;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:.6rem var(--pad);padding-top:max(.6rem,env(safe-area-inset-top))}
 .masthead__brand{display:flex;align-items:center;gap:.5rem;min-height:44px;text-decoration:none;font:800 1.05rem/1 var(--brand);letter-spacing:.08em;color:var(--color-accent)}
 .masthead__brand img{width:30px}
+/* social icons: top bar on phones, island on desktop, footer everywhere */
+.social{display:flex;align-items:center;gap:.15rem}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--radius-full);color:var(--color-text-secondary);transition:color var(--duration-fast,150ms) ease}
+.social svg{width:20px;height:20px;fill:currentColor}
+.social--top{margin-left:auto}
+.social--island{display:none}
+.social--foot{margin-top:1.25rem;margin-left:-.7rem}
+.social--foot svg{width:22px;height:22px}
+@media (hover:hover) and (pointer:fine){.social a:hover{color:var(--color-text-accent)}}
 .masthead__lang,.island__lang{min-height:44px;padding:0 .6rem;background:none;border:0;color:var(--color-text-secondary);font:600 .95rem/1 var(--sans);cursor:pointer}
 .masthead__lang[lang=hi],.island__lang[lang=hi]{font-family:var(--hindi);font-size:1.05rem}
 
@@ -527,6 +536,9 @@ html.lenis{scroll-behavior:auto}
   .tab--phone,.island__tab svg:not(.keep),.sheet__m,.island__brand{display:none}
   .island__more{display:flex;align-items:center;gap:.3rem}
   .island__lang{display:block;min-height:0;padding:.6rem .7rem}
+  .social--island{display:flex;margin-left:.5rem}
+  .social--island a{width:36px;height:36px}
+  .social--island svg{width:17px;height:17px}
   .island__cta{min-height:40px;margin-left:.4rem;border-radius:var(--radius-full)}
   .island__sheet{border-bottom:0;border-top:1px solid var(--color-border);transform-origin:50% 0}
   .island__sheet>a{font-size:1.05rem}
