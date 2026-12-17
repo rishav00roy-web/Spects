@@ -1,0 +1,29 @@
+# spects.in server rules (Hostinger / LiteSpeed)
+Options -Indexes
+DirectoryIndex index.php index.html
+ErrorDocument 404 /404.php
+AddType application/manifest+json .webmanifest
+
+RewriteEngine On
+
+# Never serve the git folder, server-only code or notes.
+RewriteRule (^|/)\.git(/|$) - [F,L]
+RewriteRule ^(inc/|README\.md$|\.gitignore$) - [F,L]
+RewriteRule ^(api|admin)/_ - [F,L]
+
+# Old preview address of the full site.
+RewriteRule ^full\.html$ /?preview=1 [R=302,L]
+RewriteRule ^home\.php$ / [R=301,L]
+
+# Clean page addresses: /upl, /rules, /gallery ...
+RewriteCond %{THE_REQUEST} \s/(upl|rules|gallery|sponsors|talent|volunteer|privacy|pay)\.php[\s?]
+RewriteRule ^ /%1 [R=301,L]
+RewriteRule ^(upl|rules|gallery|sponsors|talent|volunteer|privacy|pay)/?$ $1.php [L,QSA]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

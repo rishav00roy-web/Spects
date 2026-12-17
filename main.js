@@ -1,66 +1,38 @@
 // SPECTS — page behaviour. Plain JS + GSAP (ScrollTrigger, SplitText). No build step.
 
-// Mobile menu
-const toggle = document.querySelector(".nav__toggle");
-const links = document.getElementById("nav-links");
-toggle.addEventListener("click", () => {
-  const open = toggle.getAttribute("aria-expanded") !== "true";
-  toggle.setAttribute("aria-expanded", open);
-  links.classList.toggle("is-open", open);
-});
-links.addEventListener("click", (e) => {
-  if (e.target.closest("a")) { toggle.setAttribute("aria-expanded", "false"); links.classList.remove("is-open"); }
-});
+// Home page only. Shared behaviour (menu, language, forms) is in js/site.js.
 
-// Countdown to the team-entry deadline
+// Countdown to the next date that matters: entries close, then the first ball, then the finale.
 const count = document.querySelector(".count");
-const deadline = new Date(count.dataset.deadline).getTime();
 const units = { d: count.querySelector('[data-unit="d"]'), h: count.querySelector('[data-unit="h"]'), m: count.querySelector('[data-unit="m"]') };
+const label = count.querySelector(".count__label");
+let stages = [{ at: new Date(count.dataset.deadline).getTime(), en: "Team entries close 27 January 2027", hi: "टीम पंजीकरण 27 जनवरी 2027 को बंद" }];
+const ist = (s) => new Date(s.replace(" ", "T") + (s.length <= 10 ? "T23:59:59" : ":00") + "+05:30").getTime();
+SPECTS.site.then((d) => {
+  if (!d) return;
+  const s = d.settings;
+  stages = [
+    { at: ist(s.entries_close), en: "Team entries close in", hi: "टीम पंजीकरण बंद होने में" },
+    { at: ist(s.first_ball), en: "First ball in", hi: "पहली गेंद में" },
+    { at: ist(s.finale), en: "Grand finale in", hi: "ग्रैंड फ़ाइनल में" },
+  ];
+  tick();
+});
 function tick() {
-  const left = Math.max(0, deadline - Date.now());
+  const now = Date.now();
+  const st = stages.find((x) => x.at > now);
+  if (!st) { label.textContent = SPECTS.t("Season 01 is complete. Thank you, Patna.", "सीज़न 01 पूरा हुआ। धन्यवाद, पटना।"); count.querySelector(".count__grid").hidden = true; return; }
+  const left = st.at - now;
+  label.textContent = SPECTS.t(st.en, st.hi);
   units.d.textContent = Math.floor(left / 864e5);
   units.h.textContent = String(Math.floor(left / 36e5) % 24).padStart(2, "0");
   units.m.textContent = String(Math.floor(left / 6e4) % 60).padStart(2, "0");
-  if (left === 0) count.querySelector(".count__label").textContent = "Team entries are closed for Season 01";
 }
-tick();
+SPECTS.onLang(tick);
 setInterval(tick, 30000);
-
-// Registration: compose a WhatsApp message to the director
-const form = document.getElementById("reg-form");
-const err = form.querySelector(".form__error");
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const bad = [...form.elements].filter((el) => el.tagName === "INPUT" && !el.checkValidity());
-  form.querySelectorAll("input").forEach((el) => el.setAttribute("aria-invalid", bad.includes(el)));
-  if (bad.length) {
-    err.textContent = bad[0].name === "phone" && bad[0].value
-      ? "Please enter a 10-digit mobile number."
-      : "Please fill in all four details so we can call you back.";
-    err.hidden = false;
-    bad[0].focus();
-    return;
-  }
-  err.hidden = true;
-  const d = Object.fromEntries(new FormData(form));
-  const msg = `UPL Season 01 team entry\nUniversity: ${d.university}\nName: ${d.name}\nMobile: ${d.phone}\nCity: ${d.city}`;
-  window.open(`https://wa.me/917488511660?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-});
 
 // Motion
 gsap.registerPlugin(ScrollTrigger, SplitText);
-
-const nav = document.querySelector(".nav");
-const solidNav = () => nav.classList.toggle("is-solid", scrollY > 80);
-addEventListener("scroll", solidNav, { passive: true });
-solidNav();
-
-// Hide the phone action dock while the registration form itself is on screen.
-const dock = document.querySelector(".dock");
-ScrollTrigger.create({
-  trigger: ".register", start: "top 80%", end: "bottom 20%",
-  onToggle: (self) => dock.classList.toggle("is-hidden", self.isActive),
-});
 
 const stops = gsap.utils.toArray(".stop");
 const lightStops = (p) => stops.forEach((s, i) => s.classList.toggle("is-lit", p >= i / (stops.length - 1) - 0.02));
@@ -84,11 +56,11 @@ mm.add({
   gsap.timeline({ defaults: { ease: "expo.out" } })
     .fromTo(".hero__bg img", { filter: "brightness(.15) saturate(.6)", scale: 1.12 },
       { filter: "brightness(1) saturate(1)", scale: 1, duration: 2.4, ease: "power2.out" })
-    .from(".hero__crest", { autoAlpha: 0, scale: 0.85, filter: "blur(8px)", duration: 1.1 }, 0.35)
-    .from(word.chars, { yPercent: 110, duration: 1.1, stagger: 0.06 }, 0.5)
-    .from([".hero__name", ".hero__hi", ".hero__line"], { autoAlpha: 0, y: 14, duration: 0.8, stagger: 0.08 }, 0.9)
-    .from(".pass", { autoAlpha: 0, y: 40, duration: 1.1 }, 1.0)
-    .from(".count__ball", { rotation: -540, x: 120, autoAlpha: 0, duration: 1.6, ease: "power3.out" }, 1.2);
+    .from(".hero__crest", { autoAlpha: 0, scale: 0.94, filter: "blur(6px)", duration: 0.9 }, 0.25)
+    .from(word.chars, { yPercent: 110, duration: 0.9, stagger: { each: 0.05, ease: "power1.in" } }, 0.35)
+    .from(".hero__name", { autoAlpha: 0, y: 10, duration: 0.6 }, 0.7)
+    .from(".pass", { autoAlpha: 0, y: 24, duration: 0.8 }, 0.8)
+    .from(".count__ball", { rotation: -360, x: 80, autoAlpha: 0, duration: 1.2, ease: "power3.out" }, 0.95);
 
   // Scrolling the page keeps the gold ball turning.
   gsap.to(".count__ball", { rotation: "+=360", ease: "none",
@@ -110,15 +82,15 @@ mm.add({
 
   // Ticket settles in.
   gsap.from(".ticket", {
-    rotation: wide ? -6 : -2, y: 50, autoAlpha: 0, duration: 1.1, ease: "expo.out",
-    scrollTrigger: { trigger: ".ticket", start: "top 88%", toggleActions: "play none none reverse" },
+    rotation: wide ? -4 : -2, y: 32, autoAlpha: 0, duration: 0.8, ease: "expo.out",
+    scrollTrigger: { trigger: ".ticket", start: "top 88%", once: true },
   });
 
   // Photos open like a curtain as they arrive.
   ScrollTrigger.batch(".work__img", {
     start: "top 88%", once: true,
     onEnter: (els) => gsap.fromTo(els, { clipPath: "inset(18% 8% 18% 8% round 14px)" },
-      { clipPath: "inset(0% 0% 0% 0% round 14px)", duration: 1.2, ease: "expo.out", stagger: 0.1 }),
+      { clipPath: "inset(0% 0% 0% 0% round 14px)", duration: 0.9, ease: "expo.out", stagger: 0.08 }),
   });
 
   return () => word.revert();

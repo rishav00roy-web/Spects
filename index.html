@@ -4,17 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SPECTS · Official website arrives 17 December 2026</title>
-<meta name="description" content="SPECTS presents University Premier League (UPL) Season 01: 16 university teams, 7 to 17 March 2027, Patna, Bihar. Team entries close 27 January 2027. Contact 7488511660.">
+<meta name="description" content="SPECTS presents All India University Premier League (UPL) Season 01: universities from across India, 7 to 17 March 2027, Patna, Bihar. Team entries close 27 January 2027. Contact 7488511660.">
 <meta name="theme-color" content="#08122b">
 <link rel="canonical" href="https://spects.in/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spects.in/">
-<meta property="og:title" content="SPECTS · University Premier League, Season 01">
-<meta property="og:description" content="16 university teams. 7 to 17 March 2027, Patna. Team entries close 27 January 2027.">
-<meta property="og:image" content="https://spects.in/assets/launch-banner.webp">
+<meta property="og:title" content="SPECTS · All India University Premier League, Season 01">
+<meta property="og:description" content="All India university cricket. 7 to 17 March 2027, Patna. Team entries close 27 January 2027.">
+<meta property="og:image" content="https://spects.in/assets/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="SPECTS">
+<meta property="og:locale" content="hi_IN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;background:#08122b}
@@ -29,6 +33,11 @@
   @media (max-width:700px) and (max-aspect-ratio:9/16){
     img{object-fit:contain}
   }
+  .soon{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:.6rem;
+    background:rgba(8,18,43,.9);border:1px solid #f4ac2e;border-radius:999px;padding:.55rem 1.1rem;color:#f5efe2;
+    font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;white-space:nowrap;box-shadow:0 10px 30px -10px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .soon b{font:800 18px/1 ui-monospace,Menlo,Consolas,monospace;color:#ffd27a;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .soon[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -41,5 +50,12 @@
        alt="SPECTS, Sardar Patel Events cum Talent Search. Our official website www.spects.in arrives on 17/12/26, evening. Events, Talent Search, Competitions, Registrations, Updates.">
   </picture>
 </main>
+<p class="soon" id="soon" data-launch="" role="timer" aria-live="off" hidden><span lang="hi">वेबसाइट खुलने में</span> <b id="soon-t">--:--:--</b></p>
+<script>
+(function(){var el=document.getElementById("soon"),out=document.getElementById("soon-t"),at=Date.parse(el.getAttribute("data-launch"));
+if(isNaN(at))return;function p(n){return(n<10?"0":"")+n}
+function tick(){var s=Math.floor((at-Date.now())/1000);if(s<=0){el.hidden=true;setTimeout(function(){location.reload()},1500+Math.random()*4000);return}
+var d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60,x=s%60;out.textContent=(d?d+"d ":"")+p(h)+":"+p(m)+":"+p(x);el.hidden=false;setTimeout(tick,1000)}tick()})();
+</script>
 </body>
 </html>
