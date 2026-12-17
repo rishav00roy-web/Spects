@@ -1,14 +1,14 @@
 <?php
 require_once __DIR__ . '/inc/layout.php';
 page_head('UPL Season 01 · Teams, fixtures, scores and points table · SPECTS',
-    'All India University Premier League Season 01, Patna, 7 to 17 March 2027: university teams from across India, match schedule, live scores, points table, player of the match and venue.',
+    'UPL Season 01, Patna, 7 to 17 March 2027: university teams from across India, match schedule, live scores, points table, player of the match and venue.',
     '/upl', ['og_title' => 'UPL Season 01 · Teams, fixtures and live scores']);
 ?>
 <main id="main" class="page">
   <header class="page__head">
     <img src="/assets/upl-crest.webp" alt="" width="96" height="96">
-    <h1 class="h2">All India University Premier League <span data-hi="सीज़न 01">Season 01</span></h1>
-    <p class="lede" data-hi="7 से 17 मार्च 2027, पटना, बिहार में। पूरे भारत के विश्वविद्यालय।">7 to 17 March 2027 in Patna, Bihar, with universities from across India.</p>
+    <h1 class="h2">UPL <span data-hi="सीज़न 01">Season 01</span></h1>
+    <p class="lede" data-hi="यूनिवर्सिटी प्रीमियर लीग। पैन इंडिया। 7 से 17 मार्च 2027, पटना, बिहार।">University Premier League. Pan India. 7 to 17 March 2027 in Patna, Bihar.</p>
     <nav class="jump" aria-label="On this page">
       <a href="#fixtures" data-hi="मैच">Fixtures</a><a href="#points" data-hi="अंक तालिका">Points table</a><a href="#teams" data-hi="टीमें">Teams</a><a href="#awards" data-hi="पुरस्कार">Awards</a><a href="#venue" data-hi="स्थान">Venue</a>
     </nav>

@@ -134,9 +134,9 @@ function seed(PDO $pdo): void
     $now = date('Y-m-d H:i:s');
     $st = $pdo->prepare("INSERT INTO news (title, body, title_hi, body_hi, published_on, created_at) VALUES (?,?,?,?,?,?)");
     $st->execute(['UPL Season 01 announced to the press',
-        'SPECTS presented the All India University Premier League to print, electronic and digital media at Hotel Matrya International, Boring Road, Patna: university teams from across India, matches from 7 to 17 March 2027.',
+        'SPECTS presented the University Premier League (UPL) to print, electronic and digital media at Hotel Matrya International, Boring Road, Patna: university teams from across India, matches from 7 to 17 March 2027.',
         'UPL सीज़न 01 की प्रेस में घोषणा',
-        'SPECTS ने होटल Matrya International, बोरिंग रोड, पटना में प्रिंट, इलेक्ट्रॉनिक और डिजिटल मीडिया के सामने ऑल इंडिया यूनिवर्सिटी प्रीमियर लीग प्रस्तुत की: पूरे भारत की विश्वविद्यालय टीमें, 7 से 17 मार्च 2027 तक मैच।',
+        'SPECTS ने होटल Matrya International, बोरिंग रोड, पटना में प्रिंट, इलेक्ट्रॉनिक और डिजिटल मीडिया के सामने यूनिवर्सिटी प्रीमियर लीग (UPL) प्रस्तुत की: पूरे भारत की विश्वविद्यालय टीमें, 7 से 17 मार्च 2027 तक मैच।',
         '2026-12-07', $now]);
     $st->execute(['spects.in is live',
         'Our official website opens with UPL Season 01 registrations. News, fixtures and results will be posted here first.',

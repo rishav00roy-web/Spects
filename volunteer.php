@@ -1,13 +1,13 @@
 <?php
 require_once __DIR__ . '/inc/layout.php';
 page_head('Volunteer at UPL Season 01 · SPECTS',
-    'Students can help run the All India University Premier League in Patna, 7 to 17 March 2027: scoring, ground crew, media and photos, hospitality.',
+    'Students can help run the University Premier League (UPL) in Patna, 7 to 17 March 2027: scoring, ground crew, media and photos, hospitality.',
     '/volunteer', ['og_title' => 'Volunteer at UPL Season 01']);
 ?>
 <main id="main" class="page">
   <header class="page__head">
     <h1 class="h2" data-hi="वॉलंटियर बनें">Volunteer at UPL</h1>
-    <p class="lede" data-hi="7 से 17 मार्च 2027 तक पटना में ऑल इंडिया यूनिवर्सिटी प्रीमियर लीग चलाने में मदद करें। मैदान के अंदर से क्रिकेट देखें और आयोजन का अनुभव पाएँ।">Help run the All India University Premier League in Patna from 7 to 17 March 2027. See the cricket from inside the ground and learn how a big event works.</p>
+    <p class="lede" data-hi="7 से 17 मार्च 2027 तक पटना में यूनिवर्सिटी प्रीमियर लीग (UPL) चलाने में मदद करें। मैदान के अंदर से क्रिकेट देखें और आयोजन का अनुभव पाएँ।">Help run the University Premier League (UPL) in Patna from 7 to 17 March 2027. See the cricket from inside the ground and learn how a big event works.</p>
   </header>
   <section class="register" aria-labelledby="vo-title">
     <div class="register__copy">

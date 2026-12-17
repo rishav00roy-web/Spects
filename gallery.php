@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/inc/layout.php';
 page_head('Gallery, videos and press coverage · SPECTS',
-    'Photos and videos from SPECTS events and the All India University Premier League, and what newspapers and TV channels have reported.',
+    'Photos and videos from SPECTS events and the University Premier League (UPL) and what newspapers and TV channels have reported.',
     '/gallery', ['og_title' => 'SPECTS · Gallery and media']);
 ?>
 <main id="main" class="page">

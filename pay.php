@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/inc/layout.php';
-page_head('Pay the UPL entry fee · SPECTS', 'Pay the All India University Premier League Season 01 entry fee by UPI and send SPECTS the transaction number.', '/pay', ['noindex' => true]);
+page_head('Pay the UPL entry fee · SPECTS', 'Pay the UPL Season 01 entry fee by UPI and send SPECTS the transaction number.', '/pay', ['noindex' => true]);
 ?>
 <main id="main" class="page">
   <header class="page__head">

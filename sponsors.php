@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/inc/layout.php';
-page_head('Sponsor the All India University Premier League · SPECTS',
+page_head('Sponsor the University Premier League (UPL) · SPECTS',
     'Put your brand in front of universities from across India, their students and families, and the national and local press for ten days of university cricket. Send a sponsorship enquiry to SPECTS.',
     '/sponsors', ['og_title' => 'Sponsor UPL Season 01 · SPECTS']);
 ?>

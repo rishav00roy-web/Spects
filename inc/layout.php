@@ -125,7 +125,7 @@ function page_foot(array $opt = []): void
   <div class="foot__top">
     <div class="foot__brand">
       <a class="foot__logo" href="/" aria-label="SPECTS home"><img src="/assets/spects-crest.webp" alt="" width="56" height="53" loading="lazy"><span class="foot__word">SPECTS</span></a>
-      <p data-hi="सरदार पटेल इवेंट्स कम टैलेंट सर्च, ऑल इंडिया यूनिवर्सिटी प्रीमियर लीग के आयोजक।">Sardar Patel Events cum Talent Search, organisers of the All India University Premier League.</p>
+      <p data-hi="सरदार पटेल इवेंट्स कम टैलेंट सर्च, यूनिवर्सिटी प्रीमियर लीग (UPL) के आयोजक। पैन इंडिया।">Sardar Patel Events cum Talent Search, organisers of the University Premier League (UPL). Pan India.</p>
     </div>
     <nav class="foot__nav" aria-label="Footer">
       <div>

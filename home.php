@@ -6,21 +6,21 @@ $ld = [
         ['@type' => 'Organization', '@id' => 'https://spects.in/#org', 'name' => 'SPECTS (Sardar Patel Events cum Talent Search)', 'alternateName' => 'SPECTS',
             'url' => 'https://spects.in/', 'logo' => 'https://spects.in/assets/icon-512.png', 'telephone' => '+91-7488511660',
             'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Patna', 'addressRegion' => 'Bihar', 'addressCountry' => 'IN']],
-        ['@type' => 'SportsEvent', 'name' => 'All India University Premier League (UPL) Season 01', 'sport' => 'Cricket',
+        ['@type' => 'SportsEvent', 'name' => 'University Premier League (UPL) Season 01', 'sport' => 'Cricket',
             'startDate' => '2027-03-07', 'endDate' => '2027-03-17', 'eventStatus' => 'https://schema.org/EventScheduled',
             'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
             'location' => ['@type' => 'Place', 'name' => 'Patna', 'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Patna', 'addressRegion' => 'Bihar', 'addressCountry' => 'IN']],
-            'image' => 'https://spects.in/assets/og-share.jpg', 'description' => 'All India university cricket: teams from universities across India. Team entries close 27 January 2027.',
+            'image' => 'https://spects.in/assets/og-share.jpg', 'description' => 'Pan India university cricket: teams from universities across India. Team entries close 27 January 2027.',
             'organizer' => ['@id' => 'https://spects.in/#org'], 'url' => 'https://spects.in/upl'],
     ],
 ];
 page_head(
-    'SPECTS · Sardar Patel Events cum Talent Search · All India University Premier League 2027',
-    'SPECTS is an events and talent search group from Patna, Bihar. All India University Premier League (UPL) Season 01: university teams from across India, 7 to 17 March 2027 in Patna. Team entries close 27 January 2027.',
+    'SPECTS · Sardar Patel Events cum Talent Search · UPL · University Premier League 2027',
+    'SPECTS is an events and talent search group from Patna, Bihar. University Premier League (UPL) Season 01: university teams from across India, 7 to 17 March 2027 in Patna. Team entries close 27 January 2027.',
     '/',
     [
         'body' => 'home',
-        'og_title' => 'SPECTS · All India University Premier League, Season 01',
+        'og_title' => 'SPECTS · UPL · University Premier League, Season 01. Pan India',
         'head' => '<link rel="preload" as="image" href="/assets/stadium-tall.webp" media="(max-width: 700px)">' . "\n"
             . '<link rel="preload" as="image" href="/assets/stadium-wide.webp" media="(min-width: 701px)">' . "\n"
             . '<script type="application/ld+json">' . json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>',
@@ -40,10 +40,10 @@ page_head(
   </div>
   <aside class="pass" aria-labelledby="pass-title">
     <div class="pass__top">
-      <img class="pass__crest" src="/assets/upl-crest.webp" alt="All India University Premier League crest" width="400" height="400">
+      <img class="pass__crest" src="/assets/upl-crest.webp" alt="UPL crest" width="400" height="400">
       <div>
-        <h2 id="pass-title" class="pass__title">All India University Premier League <span data-hi="सीज़न 01">Season 01</span></h2>
-        <p class="pass__meta" data-hi="पूरे भारत के विश्वविद्यालय। 7 से 17 मार्च 2027, पटना।">Universities from across India. 7 to 17 March 2027, Patna.</p>
+        <h2 id="pass-title" class="pass__title">UPL <span data-hi="सीज़न 01">Season 01</span></h2>
+        <p class="pass__meta" data-hi="यूनिवर्सिटी प्रीमियर लीग। पैन इंडिया। 7 से 17 मार्च 2027, पटना।">University Premier League. Pan India. 7 to 17 March 2027, Patna.</p>
       </div>
     </div>
     <div class="count" role="timer" aria-live="off" data-deadline="2027-01-27T23:59:59+05:30">
@@ -64,8 +64,8 @@ page_head(
 
 <section class="upl" id="upl" aria-labelledby="upl-title">
   <div class="upl__copy">
-    <h2 id="upl-title" class="h2" data-hi="पूरे भारत के विश्वविद्यालय। एक ट्रॉफी। पटना में दस दिन।">Universities from across India. One trophy. Ten days in Patna.</h2>
-    <p class="lede" data-hi="ऑल इंडिया यूनिवर्सिटी प्रीमियर लीग देश भर के सरकारी और निजी विश्वविद्यालयों की क्रिकेट टीमों को एक मैदान पर, एक खिताब के लिए लाती है। सीज़न 01 की शुरुआत 7 मार्च 2027 को होगी और 17 मार्च को ग्रैंड फ़ाइनल होगा।">The All India University Premier League brings government and private university cricket teams from all over India to one ground, for one title. Season 01 opens on 7 March 2027 and ends with the grand finale on 17 March.</p>
+    <h2 id="upl-title" class="h2" data-hi="पैन इंडिया। एक ट्रॉफी। पटना में दस दिन।">Pan India. One trophy. Ten days in Patna.</h2>
+    <p class="lede" data-hi="यूनिवर्सिटी प्रीमियर लीग (UPL) देश भर के सरकारी और निजी विश्वविद्यालयों की क्रिकेट टीमों को एक मैदान पर, एक खिताब के लिए लाती है। सीज़न 01 की शुरुआत 7 मार्च 2027 को होगी और 17 मार्च को ग्रैंड फ़ाइनल होगा।">UPL brings government and private university cricket teams from all over India to one ground, for one title. Season 01 opens on 7 March 2027 and ends with the grand finale on 17 March.</p>
     <p><a class="btn btn--ghost" href="/rules" data-hi="नियम और सवाल-जवाब पढ़ें">Read the rules and FAQ</a></p>
   </div>
   <div class="ticket" aria-label="UPL Season 01 at a glance">
@@ -74,7 +74,7 @@ page_head(
       <span class="ticket__season" data-hi="सीज़न 01, 2027">Season 01, 2027</span>
     </div>
     <dl class="ticket__rows">
-      <div><dt data-hi="टीमें">Teams</dt><dd data-hi="पूरे भारत से">From across India</dd></div>
+      <div><dt data-hi="टीमें">Teams</dt><dd data-hi="पैन इंडिया">Pan India</dd></div>
       <div><dt data-hi="पहला मैच">First match</dt><dd data-hi="07 मार्च 2027">07 March 2027</dd></div>
       <div><dt data-hi="ग्रैंड फ़ाइनल">Grand finale</dt><dd data-hi="17 मार्च 2027">17 March 2027</dd></div>
       <div><dt data-hi="स्थान">Venue</dt><dd data-hi="पटना, बिहार">Patna, Bihar</dd></div>
@@ -128,7 +128,7 @@ page_head(
       <figure class="work__img"><img src="/assets/work-competitions.webp" alt="Two university cricket teams shaking hands under floodlights" width="760" height="1158" loading="lazy"></figure>
       <div>
         <h3 data-hi="प्रतियोगिताएँ">Competitions</h3>
-        <p data-hi="तय तारीखों, निष्पक्ष नियमों और असली फ़ाइनल वाली लीग और टूर्नामेंट। ऑल इंडिया यूनिवर्सिटी प्रीमियर लीग पहली है।">Leagues and tournaments with fixed dates, fair rules and a real final. The All India University Premier League is the first.</p>
+        <p data-hi="तय तारीखों, निष्पक्ष नियमों और असली फ़ाइनल वाली लीग और टूर्नामेंट। यूनिवर्सिटी प्रीमियर लीग (UPL) पहली है।">Leagues and tournaments with fixed dates, fair rules and a real final. The University Premier League (UPL) is the first.</p>
       </div>
     </li>
   </ul>
@@ -192,7 +192,7 @@ page_head(
       <article class="post">
         <time datetime="2026-12-07" data-hi="7 दिसंबर 2026">7 December 2026</time>
         <h3 data-hi="UPL सीज़न 01 की प्रेस में घोषणा">UPL Season 01 announced to the press</h3>
-        <p data-hi="SPECTS ने होटल Matrya International, बोरिंग रोड, पटना में मीडिया के सामने ऑल इंडिया यूनिवर्सिटी प्रीमियर लीग प्रस्तुत की: पूरे भारत की विश्वविद्यालय टीमें, 7 से 17 मार्च 2027 तक मैच।">SPECTS presented the All India University Premier League to print, electronic and digital media at Hotel Matrya International, Boring Road, Patna: university teams from across India, matches from 7 to 17 March 2027.</p>
+        <p data-hi="SPECTS ने होटल Matrya International, बोरिंग रोड, पटना में मीडिया के सामने यूनिवर्सिटी प्रीमियर लीग (UPL) प्रस्तुत की: पूरे भारत की विश्वविद्यालय टीमें, 7 से 17 मार्च 2027 तक मैच।">SPECTS presented the University Premier League (UPL) to print, electronic and digital media at Hotel Matrya International, Boring Road, Patna: university teams from across India, matches from 7 to 17 March 2027.</p>
       </article>
     </div>
     <div class="posters">
