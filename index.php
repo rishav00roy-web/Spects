@@ -11,7 +11,8 @@ if (launched() || (isset($_GET['preview']) && !SITE_DOWN)) {
 
 // The countdown clock only runs once an opening time is set in Settings.
 $at = '';
-try { $at = trim((string)setting('launch_at')); } catch (Throwable $e) { /* no time: no clock */ }
+try { $at = trim((string)setting('launch_at')); } catch (Throwable $e) { /* use the inauguration time */ }
+if ($at === '') $at = LAUNCH_AT;
 $t = $at === '' ? false : strtotime($at . ' Asia/Kolkata');
 $iso = $t === false ? '' : date('c', $t);
 echo preg_replace('/data-launch="[^"]*"/', 'data-launch="' . htmlspecialchars($iso, ENT_QUOTES) . '"', (string)file_get_contents(__DIR__ . '/index.html'), 1);

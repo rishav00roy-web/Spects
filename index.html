@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SPECTS · Official website arrives 17 December 2026</title>
+<title>SPECTS · Website inauguration today, 7:17 PM</title>
 <meta name="description" content="SPECTS presents All India University Premier League (UPL) Season 01: universities from across India, 7 to 17 March 2027, Patna, Bihar. Team entries close 27 January 2027. Contact 7488511660.">
 <meta name="theme-color" content="#08122b">
 <link rel="canonical" href="https://spects.in/">
@@ -21,41 +21,56 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0;background:#08122b}
+  html,body{margin:0;background:#070c1c;color:#f5f5f7;overflow-x:clip}
+  body{font:400 16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Mukta,"Noto Sans Devanagari",sans-serif;-webkit-font-smoothing:antialiased}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  main{display:grid;place-items:center;min-height:100svh;max-width:1200px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
-  picture,img{display:block;width:100%;height:auto;border-radius:10px}
-  @media (max-width:700px) and (orientation:portrait){
-    html,body{background:#061633}
-    main{display:block;padding:0;max-width:none;min-height:0}
-    img{width:100%;height:100svh;object-fit:cover;object-position:center;border-radius:0}
+  /* the poster's own colours, blurred, fill the screen behind it */
+  .glow{position:fixed;inset:-40px;z-index:-1;background:url(assets/inauguration-v1.webp) center/cover;filter:blur(36px) saturate(1.2) brightness(.45)}
+  main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    padding:max(16px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+  .poster{display:block;width:min(100%,560px,calc((100svh - 190px) * 782 / 856));height:auto;border-radius:14px;box-shadow:0 24px 60px -20px rgb(0 0 0/.8)}
+  .timer{text-align:center}
+  .timer p{margin:0 0 8px;font-size:15px;color:#d6dae6}
+  .timer p span{font-family:Mukta,"Noto Sans Devanagari",sans-serif}
+  .clock{display:flex;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+  .clock li{min-width:68px;padding:10px 8px 8px;border-radius:12px;background:rgb(8 18 43/.82);border:1px solid rgb(244 172 46/.55)}
+  .clock b{display:block;font:600 32px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#ffcf70;font-variant-numeric:tabular-nums}
+  .clock small{display:block;margin-top:4px;font-size:12px;color:#a4abc0}
+  .open{margin:0;font-size:17px;font-weight:600;color:#ffcf70}
+  [hidden]{display:none!important}
+  @media (min-width:900px) and (min-aspect-ratio:4/3){
+    main{flex-direction:row;gap:48px}
+    .poster{width:min(56vw,calc(100svh - 48px) * 782 / 856,720px)}
+    .timer{text-align:left}.clock{justify-content:flex-start}
+    .timer p{font-size:18px}.clock li{min-width:96px;padding:14px 10px 10px}.clock b{font-size:48px}.clock small{font-size:13px}
   }
-  @media (max-width:700px) and (max-aspect-ratio:9/16){
-    img{object-fit:contain}
-  }
-  .soon{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:.6rem;
-    background:rgba(8,18,43,.9);border:1px solid #f4ac2e;border-radius:999px;padding:.55rem 1.1rem;color:#f5efe2;
-    font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;white-space:nowrap;box-shadow:0 10px 30px -10px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-  .soon b{font:800 18px/1 ui-monospace,Menlo,Consolas,monospace;color:#ffd27a;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-  .soon[hidden]{display:none}
+  @media (prefers-reduced-motion:reduce){.glow{filter:brightness(.4)}}
 </style>
 </head>
 <body>
-<h1 class="sr">SPECTS official website arrives on 17 December 2026</h1>
-
+<h1 class="sr">SPECTS website inauguration by Krittika Yashwi, 17 December 2026, 7:17 PM</h1>
+<div class="glow" aria-hidden="true"></div>
 <main>
-  <picture>
-    <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/launch-banner-phone-v2.webp" width="1080" height="1920">
-    <img src="assets/launch-banner.webp" width="1521" height="854" fetchpriority="high"
-       alt="SPECTS, Sardar Patel Events cum Talent Search. Our official website www.spects.in arrives on 17/12/26, evening. Events, Talent Search, Competitions, Registrations, Updates.">
-  </picture>
+  <img class="poster" src="assets/inauguration-v1.webp" width="782" height="856" fetchpriority="high"
+    alt="SPECTS website inauguration by Krittika Yashwi, a small and talented member of SPECTS, cutting the ribbon in front of www.spects.in. 17 December 2026, 7:17 PM, evening.">
+  <section class="timer" id="soon" data-launch="" role="timer" aria-live="off" hidden>
+    <p>Website opens in <span lang="hi">· वेबसाइट खुलने में</span></p>
+    <ul class="clock">
+      <li id="c-d" hidden><b id="t-d">0</b><small>days</small></li>
+      <li><b id="t-h">00</b><small>hours</small></li>
+      <li><b id="t-m">00</b><small>min</small></li>
+      <li><b id="t-s">00</b><small>sec</small></li>
+    </ul>
+  </section>
+  <p class="open" id="opening" hidden>Opening the website…</p>
 </main>
-<p class="soon" id="soon" data-launch="" role="timer" aria-live="off" hidden><span lang="hi">वेबसाइट खुलने में</span> <b id="soon-t">--:--:--</b></p>
 <script>
-(function(){var el=document.getElementById("soon"),out=document.getElementById("soon-t"),at=Date.parse(el.getAttribute("data-launch"));
-if(isNaN(at))return;function p(n){return(n<10?"0":"")+n}
-function tick(){var s=Math.floor((at-Date.now())/1000);if(s<=0){el.hidden=true;setTimeout(function(){location.reload()},1500+Math.random()*4000);return}
-var d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60,x=s%60;out.textContent=(d?d+"d ":"")+p(h)+":"+p(m)+":"+p(x);el.hidden=false;setTimeout(tick,1000)}tick()})();
+(function(){var el=document.getElementById("soon"),at=Date.parse(el.getAttribute("data-launch"));
+if(isNaN(at))return;function p(n){return(n<10?"0":"")+n}function $(i){return document.getElementById(i)}
+function tick(){var s=Math.floor((at-Date.now())/1000);
+if(s<=0){el.hidden=true;$("opening").hidden=false;setTimeout(function(){location.reload()},1500+Math.random()*4000);return}
+var d=Math.floor(s/86400);$("c-d").hidden=!d;$("t-d").textContent=d;$("t-h").textContent=p(Math.floor(s/3600)%24);$("t-m").textContent=p(Math.floor(s/60)%60);$("t-s").textContent=p(s%60);
+el.hidden=false;setTimeout(tick,1000-Date.now()%1000)}tick()})();
 </script>
 </body>
 </html>

@@ -3,9 +3,9 @@
 // Text carries data-hi="..." with the Hindi version; js/site.js swaps it when the visitor picks Hindi.
 
 // Site down for work: true shows only the launch banner on / and sends every other public page there.
-// Set back to false to bring the full site back.
-const SITE_DOWN = true;
-if (SITE_DOWN && !in_array(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), ['/', '/index.php'], true)) { header('Location: /', true, 302); exit; }
+const SITE_DOWN = false;
+// Inauguration: the banner and its timer show until this time (IST) unless Settings has another opening time.
+const LAUNCH_AT = '2026-12-17 19:17';
 
 function e($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
@@ -17,7 +17,8 @@ function launched(): bool
     try {
         require_once dirname(__DIR__) . '/api/_lib.php';
         $at = trim((string)setting('launch_at'));
-    } catch (Throwable $e) { /* database down: show the site */ }
+    } catch (Throwable $e) { /* database down: use the inauguration time */ }
+    if ($at === '') $at = LAUNCH_AT;
     $t = $at === '' ? false : strtotime($at . ' Asia/Kolkata');
     return $t === false || time() >= $t;
 }
@@ -169,3 +170,6 @@ function page_foot(array $opt = []): void
 </html>
 <?php
 }
+
+// Before the opening, every public page except the front door sends visitors to the banner.
+if (!in_array(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), ['/', '/index.php'], true) && !launched()) { header('Location: /', true, 302); exit; }
