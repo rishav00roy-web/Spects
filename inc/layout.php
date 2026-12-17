@@ -7,6 +7,13 @@ const SITE_DOWN = false;
 // Inauguration: the banner and its timer show until this time (IST) unless Settings has another opening time.
 const LAUNCH_AT = '2026-12-17 19:17';
 
+// The launch video plays once per visitor from the opening until midnight on launch night.
+function intro_due(): bool
+{
+    $now = time();
+    return launched() && $now < strtotime('2026-12-18 00:00 Asia/Kolkata') && basename($_SERVER['SCRIPT_NAME'] ?? '') !== '404.php';
+}
+
 function e($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
 function launched(): bool
@@ -167,6 +174,9 @@ function page_foot(array $opt = []): void
 <?= $opt['scripts'] ?? '' ?>
 <script src="/js/lenis.min.js" defer></script>
 <script src="/js/smooth.js?v=1" defer></script>
+<?php if (intro_due()): readfile(__DIR__ . '/intro.html'); ?>
+<script>try{if(!localStorage.getItem("spects-intro"))spectsIntro()}catch(e){spectsIntro()}</script>
+<?php endif; ?>
 </body>
 </html>
 <?php

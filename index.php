@@ -15,4 +15,6 @@ try { $at = trim((string)setting('launch_at')); } catch (Throwable $e) { /* use 
 if ($at === '') $at = LAUNCH_AT;
 $t = $at === '' ? false : strtotime($at . ' Asia/Kolkata');
 $iso = $t === false ? '' : date('c', $t);
-echo preg_replace('/data-launch="[^"]*"/', 'data-launch="' . htmlspecialchars($iso, ENT_QUOTES) . '"', (string)file_get_contents(__DIR__ . '/index.html'), 1);
+$page = preg_replace('/data-launch="[^"]*"/', 'data-launch="' . htmlspecialchars($iso, ENT_QUOTES) . '"', (string)file_get_contents(__DIR__ . '/index.html'), 1);
+$intro = $t === false ? '' : (string)file_get_contents(__DIR__ . '/inc/intro.html');
+echo str_replace('<!--INTRO-->', $intro, $page);

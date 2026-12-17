@@ -67,9 +67,10 @@
 (function(){var el=document.getElementById("soon"),at=Date.parse(el.getAttribute("data-launch"));
 if(isNaN(at))return;function p(n){return(n<10?"0":"")+n}function $(i){return document.getElementById(i)}
 function tick(){var s=Math.floor((at-Date.now())/1000);
-if(s<=0){el.hidden=true;$("opening").hidden=false;setTimeout(function(){location.reload()},1500+Math.random()*4000);return}
+if(s<=0){el.hidden=true;$("opening").hidden=false;var seen=false;try{seen=!!localStorage.getItem("spects-intro")}catch(e){}if(window.spectsIntro&&!seen){spectsIntro(function(){location.reload()})}else{setTimeout(function(){location.reload()},1500+Math.random()*4000)}return}
 var d=Math.floor(s/86400);$("c-d").hidden=!d;$("t-d").textContent=d;$("t-h").textContent=p(Math.floor(s/3600)%24);$("t-m").textContent=p(Math.floor(s/60)%60);$("t-s").textContent=p(s%60);
 el.hidden=false;setTimeout(tick,1000-Date.now()%1000)}tick()})();
 </script>
+<!--INTRO-->
 </body>
 </html>
