@@ -6,14 +6,14 @@ function e($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'
 
 function launched(): bool
 {
-    // No opening time set yet = keep showing the banner.
+    // The site is open. Only a future opening time in Settings brings the banner back until then.
     $at = '';
     try {
         require_once dirname(__DIR__) . '/api/_lib.php';
         $at = trim((string)setting('launch_at'));
-    } catch (Throwable $e) { /* database down: keep the banner */ }
+    } catch (Throwable $e) { /* database down: show the site */ }
     $t = $at === '' ? false : strtotime($at . ' Asia/Kolkata');
-    return $t !== false && time() >= $t;
+    return $t === false || time() >= $t;
 }
 
 function page_head(string $title, string $desc, string $path, array $opt = []): void

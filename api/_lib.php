@@ -148,7 +148,7 @@ function seed(PDO $pdo): void
 // ---- settings -------------------------------------------------------------
 
 const SETTING_DEFAULTS = [
-    'launch_at' => '',      // when spects.in switches from the banner to the full site (IST); empty = banner, no clock
+    'launch_at' => '',      // empty = full site; a future time (IST) shows the banner with a countdown until then
     'entries_close' => '2027-01-27 23:59',
     'first_ball' => '2027-03-07 09:00',
     'finale' => '2027-03-17',
